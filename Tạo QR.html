@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VietQR Redmi 13C</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #F7F2E8;
+      color: #2B241B;
+      margin: 0;
+    }
+    .preview-canvas {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+    }
+    .bank-dropdown::-webkit-scrollbar {
+      width: 6px;
+    }
+    .bank-dropdown::-webkit-scrollbar-thumb {
+      background-color: #D6C9B2;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="bg-[#F7F2E8] text-[#2B241B] min-h-screen">
+  <!-- Hộp thông báo trạng thái -->
+  <div
+    id="toastBox"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-[#3A2E22] text-[#FCF9F2] text-sm px-4 py-2.5 rounded-full shadow-md transition-opacity duration-200"
+  ></div>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-6">
+    <!-- BẢNG ĐIỀU KHIỂN -->
+    <section class="bg-[#FCF9F2] rounded-2xl border border-[#E6DEC8] shadow-xs p-4 sm:p-6 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFE7D6] pb-3">
+        <h2 class="text-base font-bold text-[#2B241B]">Thông tin nhận tiền</h2>
+        <button
+          id="btnReset"
+          type="button"
+          class="px-2.5 py-1 text-xs font-medium text-[#6B5D4D] hover:text-[#2B241B] hover:bg-[#F2EAD9] rounded-lg transition"
+        >
+          Đặt lại
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Cột trái: Thông tin ngân hàng / ví & tài khoản -->
+        <div class="space-y-4">
+          <div class="relative" id="bankComboboxContainer">
+            <label for="bankComboInput" class="block text-sm font-medium text-[#43382B] mb-1">
+              Chọn ngân hàng/ví
+            </label>
+            <div class="relative flex items-center">
+              <input
+                id="bankComboInput"
+                type="text"
+                autocomplete="off"
+                placeholder="Chọn ngân hàng/ví"
+                class="w-full rounded-xl border border-[#D8CEB8] bg-[#FFFDF9] pl-3.5 pr-16 py-2.5 text-sm font-medium text-[#2B241B] focus:border-[#9A5B2C] focus:ring-2 focus:ring-[#9A5B2C]/20 focus:outline-none transition"
+              />
+              <button
+                id="btnClearSearch"
+                type="button"
+                title="Xóa nội dung"
+                class="hidden absolute right-9 p-1.5 text-[#7A6B5A] hover:text-[#2B241B]"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+              <button
+                id="btnToggleDropdown"
+                type="button"
+                aria-label="Mở danh sách ngân hàng/ví"
+                class="absolute right-1.5 p-2 text-[#6B5D4D] hover:text-[#9A5B2C] rounded-lg transition"
+              >
+                <svg id="dropdownArrowIcon" class="w-4 h-4 transition-transform duration-150" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+            </div>
+
+            <div
+              id="bankDropdownList"
+              class="bank-dropdown hidden absolute left-0 right-0 mt-1.5 max-h-72 overflow-y-auto bg-[#FCF9F2] border border-[#E6DEC8] rounded-2xl shadow-lg z-40 divide-y divide-[#EFE7D6]"
+            ></div>
+          </div>
+
+          <div>
+            <label for="accountName" class="block text-sm font-medium text-[#43382B] mb-1">
+              Nhập tên người nhận
+            </label>
+            <input
+              id="accountName"
+              type="text"
+              value=""
+              placeholder="Nhập tên người nhận"
+              class="w-full rounded-xl border border-[#D8CEB8] bg-[#FFFDF9] text-[#2B241B] px-3.5 py-2.5 text-sm focus:border-[#9A5B2C] focus:ring-2 focus:ring-[#9A5B2C]/20 focus:outline-none transition"
+            />
+          </div>
+
+          <div>
+            <label for="accountNumber" class="block text-sm font-medium text-[#43382B] mb-1">
+              Nhập số tài khoản
+            </label>
+            <input
+              id="accountNumber"
+              type="text"
+              value=""
+              placeholder="Nhập số tài khoản"
+              class="w-full rounded-xl border border-[#D8CEB8] bg-[#FFFDF9] text-[#2B241B] px-3.5 py-2.5 text-sm font-mono focus:border-[#9A5B2C] focus:ring-2 focus:ring-[#9A5B2C]/20 focus:outline-none transition"
+            />
+          </div>
+        </div>
+
+        <!-- Cột phải: Logo trang trí (chỉ hiện sau khi chọn ảnh) -->
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <label
+              for="logoFile"
+              class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#F4E8DA] text-[#7D471F] hover:bg-[#ECD9C3] border border-[#DFC7AA] text-sm font-medium transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              Chọn ảnh logo từ máy
+            </label>
+            <input id="logoFile" type="file" accept="image/*" class="hidden" />
+            <button
+              id="btnClearLogo"
+              type="button"
+              class="hidden px-3 py-2.5 rounded-xl bg-[#F2EAD9] hover:bg-[#E7DCC6] text-[#43382B] text-xs font-medium transition"
+            >
+              Xóa logo
+            </button>
+          </div>
+
+          <div id="logoControlsPanel" class="hidden space-y-3 pt-1 bg-[#F7F2E8] p-3.5 rounded-2xl border border-[#E6DEC8]">
+            <span class="block text-xs font-medium text-[#5A4F42]">Vị trí logo</span>
+            <div class="grid grid-cols-3 gap-2" id="logoPositionGroup">
+              <button
+                type="button"
+                data-pos="top-left"
+                class="logo-pos-btn py-2 px-2 rounded-xl border border-[#D8CEB8] text-xs font-medium text-[#43382B] bg-[#FCF9F2] hover:bg-[#F2EAD9] transition"
+              >
+                Góc trên trái
+              </button>
+              <button
+                type="button"
+                data-pos="top-center"
+                class="logo-pos-btn py-2 px-2 rounded-xl border border-[#D8CEB8] text-xs font-medium text-[#43382B] bg-[#FCF9F2] hover:bg-[#F2EAD9] transition"
+              >
+                Chính giữa trên
+              </button>
+              <button
+                type="button"
+                data-pos="top-right"
+                class="logo-pos-btn py-2 px-2 rounded-xl border border-[#9A5B2C] text-xs font-semibold bg-[#F4E8DA] text-[#7D471F] transition"
+              >
+                Góc trên phải
+              </button>
+              <button
+                type="button"
+                data-pos="bottom-left"
+                class="logo-pos-btn py-2 px-2 rounded-xl border border-[#D8CEB8] text-xs font-medium text-[#43382B] bg-[#FCF9F2] hover:bg-[#F2EAD9] transition"
+              >
+                Góc dưới trái
+              </button>
+              <button
+                type="button"
+                data-pos="bottom-center"
+                class="logo-pos-btn py-2 px-2 rounded-xl border border-[#D8CEB8] text-xs font-medium text-[#43382B] bg-[#FCF9F2] hover:bg-[#F2EAD9] transition"
+              >
+                Chính giữa dưới
+              </button>
+              <button
+                type="button"
+                data-pos="bottom-right"
+                class="logo-pos-btn py-2 px-2 rounded-xl border border-[#D8CEB8] text-xs font-medium text-[#43382B] bg-[#FCF9F2] hover:bg-[#F2EAD9] transition"
+              >
+                Góc dưới phải
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Màu nền & màu chữ -->
+      <div class="border-t border-[#EFE7D6] pt-4">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="text-xs font-medium text-[#5A4F42] mr-1">Màu nền:</span>
+          <button type="button" data-bg="#FFFFFF" title="Trắng tinh" class="bg-preset w-8 h-8 rounded-full border-2 border-[#9A5B2C] shadow-xs" style="background:#FFFFFF"></button>
+          <button type="button" data-bg="#FFF0F6" title="Hồng phấn MoMo" class="bg-preset w-8 h-8 rounded-full border border-[#D8CEB8] shadow-xs" style="background:#FFF0F6"></button>
+          <button type="button" data-bg="#EEF9F5" title="Xanh mint nhạt" class="bg-preset w-8 h-8 rounded-full border border-[#D8CEB8] shadow-xs" style="background:#EEF9F5"></button>
+          <button type="button" data-bg="#FFF9EB" title="Kem ngà ấm" class="bg-preset w-8 h-8 rounded-full border border-[#D8CEB8] shadow-xs" style="background:#FFF9EB"></button>
+          <button type="button" data-bg="#EEF5FF" title="Xanh da trời nhạt" class="bg-preset w-8 h-8 rounded-full border border-[#D8CEB8] shadow-xs" style="background:#EEF5FF"></button>
+          <button type="button" data-bg="#F4EFFF" title="Tím oải hương nhạt" class="bg-preset w-8 h-8 rounded-full border border-[#D8CEB8] shadow-xs" style="background:#F4EFFF"></button>
+
+          <label class="inline-flex items-center gap-1.5 ml-1 text-xs font-medium text-[#5A4F42] cursor-pointer">
+            <span>Tùy chọn:</span>
+            <input id="bgColor" type="color" value="#FFFFFF" class="w-8 h-8 rounded-lg border border-[#D8CEB8] cursor-pointer bg-transparent" />
+          </label>
+
+          <label class="inline-flex items-center gap-1.5 ml-2 text-xs font-medium text-[#5A4F42] cursor-pointer">
+            <span>Màu chữ:</span>
+            <input id="textColor" type="color" value="#111111" class="w-8 h-8 rounded-lg border border-[#D8CEB8] cursor-pointer bg-transparent" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- XEM TRƯỚC TRỰC TIẾP & NÚT TẢI Ở DƯỚI -->
+    <section class="bg-[#FCF9F2] rounded-2xl border border-[#E6DEC8] shadow-xs p-4 sm:p-6">
+      <div class="flex flex-col items-center">
+        <div class="p-2.5 sm:p-3 bg-[#3A2E22] rounded-[2rem] shadow-lg border-4 border-[#524232]">
+          <div class="rounded-[1.45rem] overflow-hidden bg-white">
+            <canvas id="qrCanvas" width="720" height="1600" class="preview-canvas"></canvas>
+          </div>
+        </div>
+
+        <details class="mt-5 w-full max-w-xl text-xs text-[#6B5D4D]">
+          <summary class="cursor-pointer hover:text-[#2B241B] text-center font-medium">
+            Xem chuỗi dữ liệu VietQR EMVCo
+          </summary>
+          <pre id="payloadPreview" class="mt-2 p-3 bg-[#F2EAD9] rounded-xl font-mono text-[11px] break-all whitespace-pre-wrap text-[#43382B]"></pre>
+        </details>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-[#EFE7D6] flex items-center justify-center">
+        <button
+          id="btnDownloadBottom"
+          type="button"
+          class="px-6 py-3 text-sm sm:text-base font-semibold text-[#FFFDF9] bg-[#9A5B2C] hover:bg-[#824B22] active:scale-[0.99] rounded-2xl shadow-xs transition flex items-center gap-2"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+          </svg>
+          <span>Tải ảnh PNG</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. BỘ TẠO MA TRẬN QR CODE THUẦN JAVASCRIPT (CHẠY OFFLINE 100%)
+    // =========================================================================
+    const PureQR = (() => {
+      const EXP = new Array(512);
+      const LOG = new Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = x;
+        LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) {
+        EXP[i] = EXP[i - 255];
+      }
+
+      function gfMul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return EXP[LOG[a] + LOG[b]];
+      }
+
+      function rsGeneratorPoly(degree) {
+        let poly = [1];
+        for (let i = 0; i < degree; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          const factor = EXP[i];
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], factor);
+          }
+          poly = next;
+        }
+        return poly;
+      }
+
+      function rsRemainder(dataBytes, ecLen) {
+        const gen = rsGeneratorPoly(ecLen);
+        const res = dataBytes.concat(new Array(ecLen).fill(0));
+        for (let i = 0; i < dataBytes.length; i++) {
+          const coef = res[i];
+          if (coef !== 0) {
+            for (let j = 1; j < gen.length; j++) {
+              res[i + j] ^= gfMul(gen[j], coef);
+            }
+          }
+        }
+        return res.slice(dataBytes.length);
+      }
+
+      const VERSION_M = [
+        null,
+        [16, 10, 1, 16, 0, 0],
+        [28, 16, 1, 28, 0, 0],
+        [44, 26, 1, 44, 0, 0],
+        [64, 18, 2, 32, 0, 0],
+        [86, 24, 2, 43, 0, 0],
+        [108, 16, 4, 27, 0, 0],
+        [124, 18, 4, 31, 0, 0],
+        [154, 22, 2, 38, 2, 39],
+        [182, 22, 3, 36, 2, 37],
+        [216, 26, 4, 43, 1, 44],
+        [254, 30, 1, 50, 4, 51],
+        [290, 22, 6, 36, 2, 37],
+        [334, 22, 8, 37, 1, 38],
+        [365, 24, 4, 40, 5, 41],
+        [415, 24, 5, 41, 5, 42],
+        [453, 28, 7, 45, 3, 46],
+        [507, 28, 10, 46, 1, 47],
+        [563, 26, 9, 43, 4, 44],
+        [627, 26, 3, 44, 11, 45],
+        [669, 26, 3, 41, 13, 42]
+      ];
+
+      const ALIGN_POS = [
+        null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
+        [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50], [6, 30, 54],
+        [6, 32, 58], [6, 34, 62], [6, 26, 46, 66], [6, 26, 48, 70],
+        [6, 26, 50, 74], [6, 30, 54, 78], [6, 30, 56, 82], [6, 30, 58, 86], [6, 34, 62, 90]
+      ];
+
+      function getVersionInfoBits(ver) {
+        let d = ver << 12;
+        const g = 0x1f25;
+        for (let i = 17; i >= 12; i--) {
+          if ((d >> i) & 1) d ^= g << (i - 12);
+        }
+        return (ver << 12) | d;
+      }
+
+      function getFormatInfoBits(mask) {
+        let d = mask << 10;
+        const g = 0x537;
+        for (let i = 14; i >= 10; i--) {
+          if ((d >> i) & 1) d ^= g << (i - 10);
+        }
+        return ((mask << 10) | d) ^ 0x5412;
+      }
+
+      function createMatrix(text) {
+        const bytes = Array.from(new TextEncoder().encode(text));
+        let version = 1;
+        for (let v = 1; v <= 20; v++) {
+          const cap = VERSION_M[v][0];
+          const headerBytes = v <= 9 ? 2 : 3;
+          if (bytes.length + headerBytes <= cap) {
+            version = v;
+            break;
+          }
+        }
+
+        const spec = VERSION_M[version];
+        const totalDataCap = spec[0];
+        const ecPerBlock = spec[1];
+
+        const bits = [];
+        const pushBits = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+        };
+
+        pushBits(0b0100, 4);
+        pushBits(bytes.length, version <= 9 ? 8 : 16);
+        for (const b of bytes) pushBits(b, 8);
+
+        const maxBits = totalDataCap * 8;
+        const termLen = Math.min(4, maxBits - bits.length);
+        pushBits(0, termLen);
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const dataCodewords = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let val = 0;
+          for (let j = 0; j < 8; j++) val = (val << 1) | bits[i + j];
+          dataCodewords.push(val);
+        }
+
+        const padBytes = [0xec, 0x11];
+        let padIdx = 0;
+        while (dataCodewords.length < totalDataCap) {
+          dataCodewords.push(padBytes[padIdx % 2]);
+          padIdx++;
+        }
+
+        const blocks = [];
+        const ecBlocks = [];
+        let offset = 0;
+        const groups = [
+          [spec[2], spec[3]],
+          [spec[4], spec[5]]
+        ];
+        for (const [count, len] of groups) {
+          for (let i = 0; i < count; i++) {
+            const slice = dataCodewords.slice(offset, offset + len);
+            offset += len;
+            blocks.push(slice);
+            ecBlocks.push(rsRemainder(slice, ecPerBlock));
+          }
+        }
+
+        const finalCodewords = [];
+        const maxDataLen = Math.max(...blocks.map((b) => b.length));
+        for (let i = 0; i < maxDataLen; i++) {
+          for (const b of blocks) {
+            if (i < b.length) finalCodewords.push(b[i]);
+          }
+        }
+        for (let i = 0; i < ecPerBlock; i++) {
+          for (const ec of ecBlocks) {
+            finalCodewords.push(ec[i]);
+          }
+        }
+
+        const finalBits = [];
+        for (const cw of finalCodewords) {
+          for (let i = 7; i >= 0; i--) finalBits.push((cw >> i) & 1);
+        }
+        finalBits.push(0, 0, 0, 0, 0, 0, 0);
+
+        const size = version * 4 + 17;
+        const modules = Array.from({ length: size }, () => new Array(size).fill(0));
+        const isFunction = Array.from({ length: size }, () => new Array(size).fill(false));
+
+        const setFunc = (r, c, dark) => {
+          if (r >= 0 && r < size && c >= 0 && c < size) {
+            modules[r][c] = dark ? 1 : 0;
+            isFunction[r][c] = true;
+          }
+        };
+
+        const drawFinder = (row, col) => {
+          for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 7; c++) {
+              const inOuter = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+              const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
+              const inInner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              setFunc(row + r, col + c, inOuter && (onBorder || inInner));
+            }
+          }
+        };
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        const centers = ALIGN_POS[version];
+        for (let i = 0; i < centers.length; i++) {
+          for (let j = 0; j < centers.length; j++) {
+            const r = centers[i];
+            const c = centers[j];
+            if (isFunction[r][c]) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+                setFunc(r + dr, c + dc, dark);
+              }
+            }
+          }
+        }
+
+        for (let i = 8; i < size - 8; i++) {
+          if (!isFunction[6][i]) setFunc(6, i, i % 2 === 0);
+          if (!isFunction[i][6]) setFunc(i, 6, i % 2 === 0);
+        }
+
+        setFunc(size - 8, 8, true);
+        for (let i = 0; i < 9; i++) {
+          if (!isFunction[8][i]) setFunc(8, i, false);
+          if (!isFunction[i][8]) setFunc(i, 8, false);
+        }
+        for (let i = 0; i < 8; i++) {
+          if (!isFunction[8][size - 1 - i]) setFunc(8, size - 1 - i, false);
+          if (!isFunction[size - 1 - i][8]) setFunc(size - 1 - i, 8, false);
+        }
+        if (version >= 7) {
+          const vBits = getVersionInfoBits(version);
+          for (let i = 0; i < 18; i++) {
+            const bit = ((vBits >> i) & 1) === 1;
+            const a = Math.floor(i / 3);
+            const b = size - 11 + (i % 3);
+            setFunc(a, b, bit);
+            setFunc(b, a, bit);
+          }
+        }
+
+        let bitIdx = 0;
+        let upward = true;
+        for (let right = size - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          for (let vert = 0; vert < size; vert++) {
+            const r = upward ? size - 1 - vert : vert;
+            for (let j = 0; j < 2; j++) {
+              const c = right - j;
+              if (!isFunction[r][c]) {
+                modules[r][c] = bitIdx < finalBits.length ? finalBits[bitIdx++] : 0;
+              }
+            }
+          }
+          upward = !upward;
+        }
+
+        const maskFns = [
+          (r, c) => (r + c) % 2 === 0,
+          (r, c) => r % 2 === 0,
+          (r, c) => c % 3 === 0,
+          (r, c) => (r + c) % 3 === 0,
+          (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+          (r, c) => ((r * c) % 2) + ((r * c) % 3) === 0,
+          (r, c) => (((r * c) % 2) + ((r * c) % 3)) % 2 === 0,
+          (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2 === 0
+        ];
+
+        let bestMask = 0;
+        let lowestPenalty = Infinity;
+        for (let m = 0; m < 8; m++) {
+          const grid = modules.map((row, r) =>
+            row.map((val, c) => (isFunction[r][c] ? val : val ^ (maskFns[m](r, c) ? 1 : 0)))
+          );
+          let penalty = 0;
+          for (let r = 0; r < size; r++) {
+            let run = 1;
+            for (let c = 1; c < size; c++) {
+              if (grid[r][c] === grid[r][c - 1]) {
+                run++;
+                if (run === 5) penalty += 3;
+                else if (run > 5) penalty += 1;
+              } else {
+                run = 1;
+              }
+            }
+          }
+          for (let c = 0; c < size; c++) {
+            let run = 1;
+            for (let r = 1; r < size; r++) {
+              if (grid[r][c] === grid[r - 1][c]) {
+                run++;
+                if (run === 5) penalty += 3;
+                else if (run > 5) penalty += 1;
+              } else {
+                run = 1;
+              }
+            }
+          }
+          if (penalty < lowestPenalty) {
+            lowestPenalty = penalty;
+            bestMask = m;
+          }
+        }
+
+        const fn = maskFns[bestMask];
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (!isFunction[r][c] && fn(r, c)) {
+              modules[r][c] ^= 1;
+            }
+          }
+        }
+
+        const fBits = getFormatInfoBits(bestMask);
+        for (let i = 0; i <= 5; i++) setFunc(8, i, ((fBits >> i) & 1) === 1);
+        setFunc(8, 7, ((fBits >> 6) & 1) === 1);
+        setFunc(8, 8, ((fBits >> 7) & 1) === 1);
+        setFunc(7, 8, ((fBits >> 8) & 1) === 1);
+        for (let i = 9; i < 15; i++) setFunc(14 - i, 8, ((fBits >> i) & 1) === 1);
+
+        for (let i = 0; i < 8; i++) setFunc(size - 1 - i, 8, ((fBits >> i) & 1) === 1);
+        for (let i = 8; i < 15; i++) setFunc(8, size - 15 + i, ((fBits >> i) & 1) === 1);
+
+        return modules;
+      }
+
+      return { createMatrix };
+    })();
+
+    // =========================================================================
+    // 2. DANH SÁCH NGÂN HÀNG & VÍ ĐIỆN TỬ VIETQR NAPAS 247 (BIN ÁNH XẠ ẨN)
+    // =========================================================================
+    const VIETQR_INSTITUTIONS = [
+      // Ví điện tử & Trung gian thanh toán
+      { id: "momo", group: "Ví điện tử", label: "MoMo", displayName: "MOMO", bin: "971025", keywords: "momo vi momo" },
+      { id: "zalopay", group: "Ví điện tử", label: "ZaloPay", displayName: "ZALOPAY", bin: "971101", keywords: "zalopay zalo pay" },
+      { id: "viettel_money", group: "Ví điện tử", label: "Viettel Money", displayName: "VIETTEL MONEY", bin: "971005", keywords: "viettel money viettelpay" },
+      { id: "vnpay", group: "Ví điện tử", label: "VNPay", displayName: "VNPAY", bin: "971006", keywords: "vnpay vn pay" },
+      { id: "vnpt_money", group: "Ví điện tử", label: "VNPT Money", displayName: "VNPT MONEY", bin: "971011", keywords: "vnpt money vnptpay" },
+      { id: "shopeepay", group: "Ví điện tử", label: "ShopeePay", displayName: "SHOPEEPAY", bin: "971035", keywords: "shopeepay airpay shopee" },
+      { id: "foxpay", group: "Ví điện tử", label: "Foxpay", displayName: "FOXPAY", bin: "971027", keywords: "foxpay fpt" },
+      { id: "payoo", group: "Ví điện tử", label: "Payoo", displayName: "PAYOO", bin: "971034", keywords: "payoo" },
+      { id: "appotapay", group: "Ví điện tử", label: "AppotaPay", displayName: "APPOTAPAY", bin: "971026", keywords: "appotapay appota" },
+      { id: "pvcombank_pay", group: "Ví điện tử", label: "PVcomBank Pay", displayName: "PVCOMBANK PAY", bin: "971133", keywords: "pvcombank pay" },
+
+      // Ngân hàng số
+      { id: "cake", group: "Ngân hàng số", label: "Cake by VPBank", displayName: "CAKE BY VPBANK", bin: "546034", keywords: "cake vpbank" },
+      { id: "ubank", group: "Ngân hàng số", label: "Ubank by VPBank", displayName: "UBANK BY VPBANK", bin: "546035", keywords: "ubank vpbank" },
+      { id: "timo", group: "Ngân hàng số", label: "Timo", displayName: "TIMO", bin: "963388", keywords: "timo ban viet" },
+      { id: "liobank", group: "Ngân hàng số", label: "Liobank", displayName: "LIOBANK", bin: "963369", keywords: "liobank lio ocb" },
+      { id: "tnex", group: "Ngân hàng số", label: "TNEX", displayName: "TNEX", bin: "963326", keywords: "tnex msb" },
+      { id: "umee", group: "Ngân hàng số", label: "UMEE", displayName: "UMEE", bin: "963399", keywords: "umee kienlongbank" },
+      { id: "vikki", group: "Ngân hàng số", label: "Vikki Digital Bank", displayName: "VIKKI", bin: "963311", keywords: "vikki donga dong a" },
+
+      // Ngân hàng Việt Nam
+      { id: "vcb", group: "Ngân hàng Việt Nam", label: "Vietcombank (VCB)", displayName: "VIETCOMBANK", bin: "970436", keywords: "vcb vietcombank ngoai thuong" },
+      { id: "bidv", group: "Ngân hàng Việt Nam", label: "BIDV", displayName: "BIDV", bin: "970418", keywords: "bidv dau tu va phat trien" },
+      { id: "ctg", group: "Ngân hàng Việt Nam", label: "VietinBank (CTG)", displayName: "VIETINBANK", bin: "970415", keywords: "ctg vietinbank cong thuong" },
+      { id: "agribank", group: "Ngân hàng Việt Nam", label: "Agribank", displayName: "AGRIBANK", bin: "970405", keywords: "agribank nong nghiep" },
+      { id: "mb", group: "Ngân hàng Việt Nam", label: "MB Bank", displayName: "MB BANK", bin: "970422", keywords: "mb mbbank quan doi" },
+      { id: "tcb", group: "Ngân hàng Việt Nam", label: "Techcombank (TCB)", displayName: "TECHCOMBANK", bin: "970407", keywords: "tcb techcombank ky thuong" },
+      { id: "acb", group: "Ngân hàng Việt Nam", label: "ACB", displayName: "ACB", bin: "970416", keywords: "acb a chau" },
+      { id: "vpb", group: "Ngân hàng Việt Nam", label: "VPBank", displayName: "VPBANK", bin: "970432", keywords: "vpb vpbank thinh vuong" },
+      { id: "tpb", group: "Ngân hàng Việt Nam", label: "TPBank", displayName: "TPBANK", bin: "970423", keywords: "tpb tpbank tien phong" },
+      { id: "stb", group: "Ngân hàng Việt Nam", label: "Sacombank (STB)", displayName: "SACOMBANK", bin: "970403", keywords: "stb sacombank sai gon thuong tin" },
+      { id: "hdb", group: "Ngân hàng Việt Nam", label: "HDBank", displayName: "HDBANK", bin: "970437", keywords: "hdb hdbank phat trien tphcm" },
+      { id: "vib", group: "Ngân hàng Việt Nam", label: "VIB", displayName: "VIB", bin: "970441", keywords: "vib quoc te" },
+      { id: "shb", group: "Ngân hàng Việt Nam", label: "SHB", displayName: "SHB", bin: "970443", keywords: "shb sai gon ha noi" },
+      { id: "msb", group: "Ngân hàng Việt Nam", label: "MSB", displayName: "MSB", bin: "970426", keywords: "msb hang hai maritime" },
+      { id: "ocb", group: "Ngân hàng Việt Nam", label: "OCB", displayName: "OCB", bin: "970448", keywords: "ocb phuong dong" },
+      { id: "seab", group: "Ngân hàng Việt Nam", label: "SeABank", displayName: "SEABANK", bin: "970440", keywords: "seab seabank dong nam a" },
+      { id: "eib", group: "Ngân hàng Việt Nam", label: "Eximbank (EIB)", displayName: "EXIMBANK", bin: "970431", keywords: "eib eximbank xuat nhap khau" },
+      { id: "lpb", group: "Ngân hàng Việt Nam", label: "LPBank / LienVietPostBank", displayName: "LPBANK", bin: "970449", keywords: "lpb lpbank lienvietpostbank loc phat" },
+      { id: "nab", group: "Ngân hàng Việt Nam", label: "Nam A Bank", displayName: "NAM A BANK", bin: "970428", keywords: "nab nam a bank nama" },
+      { id: "bab", group: "Ngân hàng Việt Nam", label: "Bac A Bank", displayName: "BAC A BANK", bin: "970409", keywords: "bab bac a bank baca" },
+      { id: "abb", group: "Ngân hàng Việt Nam", label: "ABBANK", displayName: "ABBANK", bin: "970425", keywords: "abb abbank an binh" },
+      { id: "pvcb", group: "Ngân hàng Việt Nam", label: "PVcomBank", displayName: "PVCOMBANK", bin: "970412", keywords: "pvcb pvcombank dai chung" },
+      { id: "vietbank", group: "Ngân hàng Việt Nam", label: "VietBank", displayName: "VIETBANK", bin: "970433", keywords: "vietbank viet nam thuong tin" },
+      { id: "bvb_vietcapital", group: "Ngân hàng Việt Nam", label: "BVBank (Bản Việt)", displayName: "BVBANK", bin: "970454", keywords: "bvbank ban viet vietcapital" },
+      { id: "klb", group: "Ngân hàng Việt Nam", label: "KienlongBank", displayName: "KIENLONGBANK", bin: "970452", keywords: "klb kienlongbank kien long" },
+      { id: "bvb_baoviet", group: "Ngân hàng Việt Nam", label: "BaoViet Bank", displayName: "BAOVIET BANK", bin: "970438", keywords: "baoviet bank bao viet" },
+      { id: "sgb", group: "Ngân hàng Việt Nam", label: "SaigonBank", displayName: "SAIGONBANK", bin: "970400", keywords: "sgb saigonbank" },
+      { id: "ncb", group: "Ngân hàng Việt Nam", label: "NCB", displayName: "NCB", bin: "970419", keywords: "ncb quoc dan" },
+      { id: "pgb", group: "Ngân hàng Việt Nam", label: "PGBank", displayName: "PGBANK", bin: "970430", keywords: "pgb pgbank petrolimex" },
+      { id: "gpbank", group: "Ngân hàng Việt Nam", label: "GPBank", displayName: "GPBANK", bin: "970408", keywords: "gpbank dau khi" },
+      { id: "mbv", group: "Ngân hàng Việt Nam", label: "MBV (OceanBank)", displayName: "MBV", bin: "970414", keywords: "mbv oceanbank dai duong" },
+      { id: "cbbank", group: "Ngân hàng Việt Nam", label: "VCBNeo / CBBank", displayName: "VCBNEO", bin: "970444", keywords: "vcbneo cbbank xay dung" },
+      { id: "dab", group: "Ngân hàng Việt Nam", label: "DongA Bank", displayName: "DONGA BANK", bin: "970406", keywords: "dab donga bank dong a" },
+      { id: "vab", group: "Ngân hàng Việt Nam", label: "VietABank", displayName: "VIETABANK", bin: "970427", keywords: "vab vietabank viet a" },
+      { id: "coopbank", group: "Ngân hàng Việt Nam", label: "Co-opBank", displayName: "CO-OPBANK", bin: "970446", keywords: "coopbank hop tac xa" },
+      { id: "vbsp", group: "Ngân hàng Việt Nam", label: "VBSP", displayName: "VBSP", bin: "999888", keywords: "vbsp chinh sach xa hoi" },
+
+      // Ngân hàng Liên doanh & Nước ngoài
+      { id: "shinhan", group: "Ngân hàng Liên doanh & Nước ngoài", label: "Shinhan Bank", displayName: "SHINHAN BANK", bin: "970424", keywords: "shinhan han quoc" },
+      { id: "woori", group: "Ngân hàng Liên doanh & Nước ngoài", label: "Woori Bank", displayName: "WOORI BANK", bin: "970457", keywords: "woori han quoc" },
+      { id: "hsbc", group: "Ngân hàng Liên doanh & Nước ngoài", label: "HSBC Việt Nam", displayName: "HSBC", bin: "458761", keywords: "hsbc" },
+      { id: "scb", group: "Ngân hàng Liên doanh & Nước ngoài", label: "Standard Chartered", displayName: "STANDARD CHARTERED", bin: "970410", keywords: "standard chartered" },
+      { id: "uob", group: "Ngân hàng Liên doanh & Nước ngoài", label: "UOB Việt Nam", displayName: "UOB", bin: "970458", keywords: "uob singapore" },
+      { id: "cimb", group: "Ngân hàng Liên doanh & Nước ngoài", label: "CIMB Việt Nam", displayName: "CIMB", bin: "422589", keywords: "cimb" },
+      { id: "publicbank", group: "Ngân hàng Liên doanh & Nước ngoài", label: "Public Bank", displayName: "PUBLIC BANK", bin: "970439", keywords: "public bank pbvn" },
+      { id: "hongleong", group: "Ngân hàng Liên doanh & Nước ngoài", label: "Hong Leong Bank", displayName: "HONG LEONG", bin: "970442", keywords: "hong leong" },
+      { id: "indovina", group: "Ngân hàng Liên doanh & Nước ngoài", label: "IndovinaBank (IVB)", displayName: "INDOVINABANK", bin: "970434", keywords: "indovina ivb" },
+      { id: "vrb", group: "Ngân hàng Liên doanh & Nước ngoài", label: "VRB", displayName: "VRB", bin: "970421", keywords: "vrb viet nga" },
+      { id: "kbank", group: "Ngân hàng Liên doanh & Nước ngoài", label: "KBank", displayName: "KBANK", bin: "668888", keywords: "kbank kasikorn thai lan" },
+      { id: "ibk_hn", group: "Ngân hàng Liên doanh & Nước ngoài", label: "IBK Hà Nội", displayName: "IBK HANOI", bin: "970455", keywords: "ibk ha noi" },
+      { id: "ibk_hcm", group: "Ngân hàng Liên doanh & Nước ngoài", label: "IBK TP.HCM", displayName: "IBK HCMC", bin: "970456", keywords: "ibk hcm" },
+      { id: "kb_hn", group: "Ngân hàng Liên doanh & Nước ngoài", label: "Kookmin Hà Nội", displayName: "KOOKMIN HANOI", bin: "970462", keywords: "kookmin ha noi" },
+      { id: "kb_hcm", group: "Ngân hàng Liên doanh & Nước ngoài", label: "Kookmin TP.HCM", displayName: "KOOKMIN HCMC", bin: "970463", keywords: "kookmin hcm" },
+      { id: "hana_hn", group: "Ngân hàng Liên doanh & Nước ngoài", label: "Hana Bank Hà Nội", displayName: "HANA BANK HANOI", bin: "970467", keywords: "hana ha noi" },
+      { id: "hana_hcm", group: "Ngân hàng Liên doanh & Nước ngoài", label: "Hana Bank TP.HCM", displayName: "HANA BANK HCMC", bin: "970466", keywords: "hana hcm" },
+      { id: "nonghyup_hn", group: "Ngân hàng Liên doanh & Nước ngoài", label: "NongHyup Hà Nội", displayName: "NONGHYUP HANOI", bin: "801011", keywords: "nonghyup ha noi" },
+      { id: "citi_hn", group: "Ngân hàng Liên doanh & Nước ngoài", label: "Citibank Hà Nội", displayName: "CITIBANK HANOI", bin: "533948", keywords: "citibank citi" },
+      { id: "dbs_hcm", group: "Ngân hàng Liên doanh & Nước ngoài", label: "DBS TP.HCM", displayName: "DBS HCMC", bin: "796500", keywords: "dbs" },
+      { id: "cathay_hcm", group: "Ngân hàng Liên doanh & Nước ngoài", label: "Cathay United Bank", displayName: "CATHAY UNITED BANK", bin: "168999", keywords: "cathay" },
+      { id: "bidc_hn", group: "Ngân hàng Liên doanh & Nước ngoài", label: "BIDC Hà Nội", displayName: "BIDC HANOI", bin: "555666", keywords: "bidc" },
+      { id: "boc_hcm", group: "Ngân hàng Liên doanh & Nước ngoài", label: "Bank of China TP.HCM", displayName: "BANK OF CHINA", bin: "963688", keywords: "bank of china boc" },
+      { id: "bnpp", group: "Ngân hàng Liên doanh & Nước ngoài", label: "BNP Paribas", displayName: "BNP PARIBAS", bin: "963666", keywords: "bnp paribas" },
+      { id: "mirae_asset", group: "Ngân hàng Liên doanh & Nước ngoài", label: "Mirae Asset", displayName: "MIRAE ASSET", bin: "977777", keywords: "mirae asset" }
+    ];
+
+    function normalizeVietnamese(str) {
+      return (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .trim();
+    }
+
+    function getInstitutionById(id) {
+      return VIETQR_INSTITUTIONS.find((item) => item.id === id) || VIETQR_INSTITUTIONS[0];
+    }
+
+    // =========================================================================
+    // 3. TRẠNG THÁI & QUÉT MÀN HÌNH NỘI BỘ
+    // =========================================================================
+    const DEFAULTS = {
+      institutionId: "",
+      bankBin: "",
+      bankName: "",
+      accountName: "",
+      accountNumber: "",
+      logoRadius: 40,
+      logoMargin: 36,
+      logoPosition: "top-right",
+      bgColor: "#FFFFFF",
+      textColor: "#111111"
+    };
+
+    const state = {
+      ...DEFAULTS,
+      logoImage: null,
+      dropdownOpen: false
+    };
+
+    const canvas = document.getElementById("qrCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const el = {
+      bankComboboxContainer: document.getElementById("bankComboboxContainer"),
+      bankComboInput: document.getElementById("bankComboInput"),
+      btnClearSearch: document.getElementById("btnClearSearch"),
+      btnToggleDropdown: document.getElementById("btnToggleDropdown"),
+      dropdownArrowIcon: document.getElementById("dropdownArrowIcon"),
+      bankDropdownList: document.getElementById("bankDropdownList"),
+      accountName: document.getElementById("accountName"),
+      accountNumber: document.getElementById("accountNumber"),
+      logoFile: document.getElementById("logoFile"),
+      btnClearLogo: document.getElementById("btnClearLogo"),
+      logoControlsPanel: document.getElementById("logoControlsPanel"),
+      bgColor: document.getElementById("bgColor"),
+      textColor: document.getElementById("textColor"),
+      payloadPreview: document.getElementById("payloadPreview"),
+      toastBox: document.getElementById("toastBox")
+    };
+
+    function scanScreenDimensionsInternal() {
+      const dpr = Math.max(1, Math.min(4, Number(window.devicePixelRatio) || 1));
+      const sw = Number(window.screen && window.screen.width) || 0;
+      const sh = Number(window.screen && window.screen.height) || 0;
+      const iw = Number(window.innerWidth) || 0;
+      const ih = Number(window.innerHeight) || 0;
+
+      const hasScreenDims = sw >= 200 && sh >= 240;
+      const rawW = hasScreenDims ? sw : (iw || 360);
+      const rawH = hasScreenDims ? sh : (ih || 800);
+
+      let outW = Math.round(rawW * dpr);
+      let outH = Math.round(rawH * dpr);
+
+      const maxDim = 2400;
+      if (outW > maxDim || outH > maxDim) {
+        const ratio = Math.min(maxDim / outW, maxDim / outH);
+        outW = Math.max(480, Math.round(outW * ratio));
+        outH = Math.max(640, Math.round(outH * ratio));
+      }
+
+      if (outW % 2 !== 0) outW += 1;
+      if (outH % 2 !== 0) outH += 1;
+
+      canvas.width = outW;
+      canvas.height = outH;
+      canvas.style.aspectRatio = `${outW} / ${outH}`;
+
+      return { outW, outH };
+    }
+
+    function computeAutoLayout(screenW, screenH, hasLogo, logoPos, customMargin) {
+      const isPortrait = screenH >= screenW;
+      const minSide = Math.min(screenW, screenH);
+      const sideMargin = Math.max(24, Math.round(screenW * 0.045));
+
+      const fSize = Math.max(18, Math.min(52, Math.round(minSide * 0.044)));
+      const lineGap = Math.round(fSize * 1.58);
+      const textBlockH = fSize + lineGap * 3;
+      const textTopGap = Math.max(24, Math.round(screenH * 0.026));
+      const bottomSafeMargin = Math.max(36, Math.round(screenH * 0.035));
+
+      const logoMargin = Math.max(12, Math.round((customMargin || 36) * (minSide / 720)));
+      const logoMaxSide = hasLogo ? Math.max(160, Math.min(320, Math.round(minSide * (320 / 720)))) : 0;
+      const hasTopLogo = hasLogo && logoPos.startsWith("top");
+      const hasBottomLogo = hasLogo && logoPos.startsWith("bottom");
+
+      const topReserve = hasTopLogo
+        ? logoMaxSide + logoMargin + Math.max(28, Math.round(screenH * 0.025))
+        : Math.max(44, Math.round(screenH * (isPortrait ? 0.09 : 0.05)));
+
+      const bottomReserve =
+        bottomSafeMargin +
+        textTopGap +
+        textBlockH +
+        (hasBottomLogo ? logoMaxSide + Math.max(28, Math.round(screenH * 0.022)) : 16);
+
+      const availH = Math.max(180, screenH - topReserve - bottomReserve);
+      const availW = Math.max(180, screenW - sideMargin * 2);
+
+      const targetRatio = isPortrait ? 0.92 : 0.85;
+      const qrSize = Math.max(160, Math.round(Math.min(availW, availH) * targetRatio));
+      const qrX = Math.round((screenW - qrSize) / 2);
+
+      const totalContentH = qrSize + textTopGap + textBlockH;
+      const freeVertical = Math.max(0, screenH - bottomSafeMargin - topReserve - totalContentH);
+      const qrY = Math.round(topReserve + freeVertical * (isPortrait ? 0.45 : 0.5));
+
+      return {
+        qrSize,
+        qrX,
+        qrY,
+        fSize,
+        lineGap,
+        textTopGap,
+        sideMargin,
+        bottomSafeMargin,
+        logoMargin,
+        logoMaxSide
+      };
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      el.toastBox.textContent = msg;
+      el.toastBox.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.toastBox.classList.add("hidden");
+      }, 2400);
+    }
+
+    // =========================================================================
+    // 4. COMBOBOX GỘP TÌM KIẾM, CHỌN DANH SÁCH & TÊN HIỂN THỊ TRÊN ẢNH
+    // =========================================================================
+    function renderBankDropdown(keyword = "") {
+      const q = normalizeVietnamese(keyword);
+      const filtered = VIETQR_INSTITUTIONS.filter((item) => {
+        if (!q) return true;
+        const haystack = normalizeVietnamese(`${item.label} ${item.displayName} ${item.keywords} ${item.group}`);
+        return haystack.includes(q);
+      });
+
+      el.bankDropdownList.innerHTML = "";
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "px-4 py-4 text-xs text-[#6B5D4D] text-center";
+        empty.textContent = `Sẽ dùng tên "${el.bankComboInput.value.trim()}" trên ảnh.`;
+        el.bankDropdownList.appendChild(empty);
+        return;
+      }
+
+      const groups = [];
+      filtered.forEach((item) => {
+        if (!groups.includes(item.group)) groups.push(item.group);
+      });
+
+      groups.forEach((groupName) => {
+        const groupWrapper = document.createElement("div");
+        const header = document.createElement("div");
+        header.className = "px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#7A6B5A] bg-[#F7F2E8] sticky top-0";
+        header.textContent = groupName;
+        groupWrapper.appendChild(header);
+
+        filtered
+          .filter((item) => item.group === groupName)
+          .forEach((item) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            const isSelected = item.id === state.institutionId;
+            btn.className = isSelected
+              ? "w-full text-left px-3.5 py-2.5 text-sm font-semibold bg-[#F4E8DA] text-[#7D471F] flex items-center justify-between transition"
+              : "w-full text-left px-3.5 py-2.5 text-sm text-[#43382B] hover:bg-[#F2EAD9] flex items-center justify-between transition";
+
+            const labelSpan = document.createElement("span");
+            labelSpan.textContent = item.label;
+            btn.appendChild(labelSpan);
+
+            if (isSelected) {
+              const check = document.createElement("span");
+              check.className = "text-xs font-bold text-[#9A5B2C]";
+              check.textContent = "✓";
+              btn.appendChild(check);
+            }
+
+            btn.addEventListener("click", () => {
+              selectInstitution(item.id);
+            });
+
+            groupWrapper.appendChild(btn);
+          });
+
+        el.bankDropdownList.appendChild(groupWrapper);
+      });
+    }
+
+    function openDropdown(showAll = false) {
+      state.dropdownOpen = true;
+      el.bankDropdownList.classList.remove("hidden");
+      el.dropdownArrowIcon.classList.add("rotate-180");
+      renderBankDropdown(showAll ? "" : el.bankComboInput.value);
+    }
+
+    function closeDropdown() {
+      state.dropdownOpen = false;
+      el.bankDropdownList.classList.add("hidden");
+      el.dropdownArrowIcon.classList.remove("rotate-180");
+    }
+
+    function selectInstitution(id) {
+      const inst = getInstitutionById(id);
+      state.institutionId = inst.id;
+      state.bankBin = inst.bin;
+      state.bankName = inst.displayName;
+      el.bankComboInput.value = inst.displayName;
+      el.btnClearSearch.classList.toggle("hidden", !inst.displayName);
+      closeDropdown();
+      renderCanvas();
+    }
+
+    el.bankComboInput.addEventListener("focus", () => {
+      openDropdown(!el.bankComboInput.value.trim());
+    });
+
+    el.bankComboInput.addEventListener("input", (e) => {
+      const val = e.target.value;
+      state.bankName = val;
+      const matched = VIETQR_INSTITUTIONS.find(
+        (item) =>
+          normalizeVietnamese(item.displayName) === normalizeVietnamese(val) ||
+          normalizeVietnamese(item.label) === normalizeVietnamese(val)
+      );
+      if (matched) {
+        state.institutionId = matched.id;
+        state.bankBin = matched.bin;
+      } else {
+        state.institutionId = "";
+        state.bankBin = "";
+      }
+
+      el.btnClearSearch.classList.toggle("hidden", val.length === 0);
+      if (!state.dropdownOpen) {
+        state.dropdownOpen = true;
+        el.bankDropdownList.classList.remove("hidden");
+        el.dropdownArrowIcon.classList.add("rotate-180");
+      }
+      renderBankDropdown(val);
+      renderCanvas();
+    });
+
+    el.btnClearSearch.addEventListener("click", () => {
+      el.bankComboInput.value = "";
+      state.bankName = "";
+      state.institutionId = "";
+      state.bankBin = "";
+      el.btnClearSearch.classList.add("hidden");
+      el.bankComboInput.focus();
+      openDropdown(true);
+      renderCanvas();
+    });
+
+    el.btnToggleDropdown.addEventListener("click", () => {
+      if (state.dropdownOpen) {
+        closeDropdown();
+      } else {
+        el.bankComboInput.focus();
+        openDropdown(true);
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!el.bankComboboxContainer.contains(e.target) && state.dropdownOpen) {
+        closeDropdown();
+      }
+    });
+
+    // =========================================================================
+    // 5. TẠO CHUỖI EMVCo VIETQR & CRC16-CCITT
+    // =========================================================================
+    function tlv(tag, value) {
+      const str = String(value || "");
+      const len = String(str.length).padStart(2, "0");
+      return `${tag}${len}${str}`;
+    }
+
+    function crc16CCITT(str) {
+      let crc = 0xffff;
+      const bytes = new TextEncoder().encode(str);
+      for (let i = 0; i < bytes.length; i++) {
+        crc ^= bytes[i] << 8;
+        for (let j = 0; j < 8; j++) {
+          if (crc & 0x8000) {
+            crc = ((crc << 1) ^ 0x1021) & 0xffff;
+          } else {
+            crc = (crc << 1) & 0xffff;
+          }
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, "0");
+    }
+
+    function buildVietQR(bankBin, accountNo) {
+      const cleanBin = (bankBin || "").trim();
+      const cleanAcc = (accountNo || "").trim();
+      const guid = tlv("00", "A000000727");
+      const bankInfo = tlv("00", cleanBin) + tlv("01", cleanAcc);
+      const service = tlv("01", bankInfo) + tlv("02", "QRIBFTTA");
+      const merchantInfo = tlv("38", guid + service);
+
+      const payload =
+        tlv("00", "01") +
+        tlv("01", "11") +
+        merchantInfo +
+        tlv("53", "704") +
+        tlv("58", "VN") +
+        "6304";
+
+      return payload + crc16CCITT(payload);
+    }
+
+    // =========================================================================
+    // 6. VẼ CANVAS THEO KÍCH THƯỚC MÀN HÌNH ĐÃ QUÉT
+    // =========================================================================
+    function traceRoundedRect(context, x, y, width, height, radius) {
+      const r = Math.max(0, Math.min(radius, width / 2, height / 2));
+      context.beginPath();
+      context.moveTo(x + r, y);
+      context.lineTo(x + width - r, y);
+      context.quadraticCurveTo(x + width, y, x + width, y + r);
+      context.lineTo(x + width, y + height - r);
+      context.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
+      context.lineTo(x + r, y + height);
+      context.quadraticCurveTo(x, y + height, x, y + height - r);
+      context.lineTo(x, y + r);
+      context.quadraticCurveTo(x, y, x + r, y);
+      context.closePath();
+    }
+
+    function renderCanvas() {
+      const SCREEN_W = canvas.width;
+      const SCREEN_H = canvas.height;
+      const hasLogo = Boolean(state.logoImage);
+      const layout = computeAutoLayout(SCREEN_W, SCREEN_H, hasLogo, state.logoPosition, state.logoMargin);
+
+      // 1. Màu nền màn hình
+      ctx.fillStyle = state.bgColor;
+      ctx.fillRect(0, 0, SCREEN_W, SCREEN_H);
+
+      const { qrSize, qrX, qrY, fSize, lineGap, textTopGap, sideMargin } = layout;
+
+      // 2. Khung nền trắng bo góc tự động phía sau mã QR
+      const cardPad = Math.max(8, Math.round(qrSize * 0.02));
+      const cardRadius = Math.max(16, Math.round(qrSize * 0.042));
+      ctx.save();
+      ctx.shadowColor = "rgba(15, 23, 42, 0.06)";
+      ctx.shadowBlur = Math.max(12, Math.round(SCREEN_W * 0.032));
+      ctx.shadowOffsetY = Math.max(4, Math.round(SCREEN_W * 0.011));
+      ctx.fillStyle = "#FFFFFF";
+      traceRoundedRect(ctx, qrX - cardPad, qrY - cardPad, qrSize + cardPad * 2, qrSize + cardPad * 2, cardRadius);
+      ctx.fill();
+      ctx.restore();
+
+      // 3. Vẽ mã QR
+      const payload = buildVietQR(state.bankBin, state.accountNumber);
+      el.payloadPreview.textContent = payload;
+
+      try {
+        const modules = PureQR.createMatrix(payload);
+        const moduleCount = modules.length;
+        const borderModules = 2;
+        const totalModules = moduleCount + borderModules * 2;
+        const cellSize = qrSize / totalModules;
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(qrX, qrY, qrSize, qrSize);
+
+        ctx.fillStyle = "#000000";
+        for (let row = 0; row < moduleCount; row++) {
+          for (let col = 0; col < moduleCount; col++) {
+            if (modules[row][col] === 1) {
+              const x = qrX + (col + borderModules) * cellSize;
+              const y = qrY + (row + borderModules) * cellSize;
+              ctx.fillRect(
+                Math.floor(x),
+                Math.floor(y),
+                Math.ceil(cellSize),
+                Math.ceil(cellSize)
+              );
+            }
+          }
+        }
+      } catch (err) {
+        ctx.fillStyle = "#DC2626";
+        ctx.font = `bold ${Math.max(16, Math.round(SCREEN_W * 0.033))}px sans-serif`;
+        ctx.textAlign = "center";
+        ctx.fillText("Không thể tạo mã QR với dữ liệu này", SCREEN_W / 2, qrY + qrSize / 2);
+      }
+
+      // 4. Vẽ thông tin phía dưới mã QR
+      const lines = [];
+      if (state.bankName.trim()) lines.push(`Ngân hàng: ${state.bankName.trim()}`);
+      if (state.accountName.trim()) lines.push(`Người nhận: ${state.accountName.trim()}`);
+      if (state.accountNumber.trim()) lines.push(`Số tài khoản: ${state.accountNumber.trim()}`);
+
+      ctx.save();
+      ctx.fillStyle = state.textColor;
+      ctx.font = `700 ${fSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+      ctx.textBaseline = "top";
+
+      const startY = qrY + qrSize + textTopGap;
+      const countForBottom = Math.max(1, lines.length);
+      const textBottomY = startY + (countForBottom - 1) * lineGap + fSize;
+
+      ctx.textAlign = "left";
+      const textX = Math.max(qrX, sideMargin);
+      lines.forEach((line, idx) => {
+        ctx.fillText(line, textX, startY + idx * lineGap, SCREEN_W - textX - sideMargin);
+      });
+      ctx.restore();
+
+      // 5. Vẽ logo bo góc 40px mịn ở 1 trong 6 vị trí khi đã chọn ảnh
+      const logoImg = state.logoImage;
+      if (logoImg) {
+        const maxSide = layout.logoMaxSide;
+        const margin = layout.logoMargin;
+        const srcW = logoImg.width || 320;
+        const srcH = logoImg.height || 320;
+        const scale = Math.min(maxSide / srcW, maxSide / srcH);
+        const drawW = Math.round(srcW * scale);
+        const drawH = Math.round(srcH * scale);
+
+        const pos = state.logoPosition || "top-right";
+        const isBottom = pos.startsWith("bottom");
+        const horiz = pos.split("-")[1];
+
+        let logoX = margin;
+        if (horiz === "center") {
+          logoX = Math.round((SCREEN_W - drawW) / 2);
+        } else if (horiz === "right") {
+          logoX = SCREEN_W - drawW - margin;
+        }
+
+        const cardTop = qrY - cardPad;
+        let logoY;
+        if (!isBottom) {
+          logoY = Math.max(margin, cardTop - drawH - Math.max(16, Math.round(SCREEN_H * 0.015)));
+        } else {
+          const minBottomY = textBottomY + Math.max(16, Math.round(SCREEN_H * 0.015));
+          const preferredBottomY = SCREEN_H - drawH - margin;
+          logoY = Math.min(SCREEN_H - drawH - 12, Math.max(minBottomY, preferredBottomY));
+        }
+
+        const scaledRadius = Math.round(Number(state.logoRadius) * (maxSide / 320));
+
+        ctx.save();
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        traceRoundedRect(ctx, logoX, logoY, drawW, drawH, scaledRadius);
+        ctx.clip();
+        ctx.drawImage(logoImg, logoX, logoY, drawW, drawH);
+        ctx.restore();
+      }
+    }
+
+    // =========================================================================
+    // 7. ĐỒNG BỘ GIAO DIỆN & SỰ KIỆN
+    // =========================================================================
+    function syncUIControls() {
+      el.bankComboInput.value = state.bankName;
+      el.btnClearSearch.classList.toggle("hidden", state.bankName.length === 0);
+      el.accountName.value = state.accountName;
+      el.accountNumber.value = state.accountNumber;
+      el.bgColor.value = state.bgColor;
+      el.textColor.value = state.textColor;
+
+      const hasLogo = Boolean(state.logoImage);
+      el.logoControlsPanel.classList.toggle("hidden", !hasLogo);
+      el.btnClearLogo.classList.toggle("hidden", !hasLogo);
+
+      document.querySelectorAll(".logo-pos-btn").forEach((btn) => {
+        const active = btn.dataset.pos === state.logoPosition;
+        btn.className = active
+          ? "logo-pos-btn py-2 px-2 rounded-xl border border-[#9A5B2C] text-xs font-semibold bg-[#F4E8DA] text-[#7D471F] transition"
+          : "logo-pos-btn py-2 px-2 rounded-xl border border-[#D8CEB8] text-xs font-medium text-[#43382B] bg-[#FCF9F2] hover:bg-[#F2EAD9] transition";
+      });
+
+      document.querySelectorAll(".bg-preset").forEach((btn) => {
+        const active = btn.dataset.bg.toLowerCase() === state.bgColor.toLowerCase();
+        btn.style.borderColor = active ? "#9A5B2C" : "#D8CEB8";
+        btn.style.borderWidth = active ? "2px" : "1px";
+      });
+    }
+
+    el.accountName.addEventListener("input", (e) => {
+      state.accountName = e.target.value;
+      renderCanvas();
+    });
+
+    el.accountNumber.addEventListener("input", (e) => {
+      state.accountNumber = e.target.value;
+      renderCanvas();
+    });
+
+    el.logoFile.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          state.logoImage = img;
+          syncUIControls();
+          renderCanvas();
+          showToast("Đã thêm logo");
+        };
+        img.onerror = () => {
+          showToast("Không thể đọc file ảnh");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    el.btnClearLogo.addEventListener("click", () => {
+      state.logoImage = null;
+      el.logoFile.value = "";
+      syncUIControls();
+      renderCanvas();
+      showToast("Đã xóa logo");
+    });
+
+    document.querySelectorAll(".logo-pos-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.logoPosition = btn.dataset.pos;
+        syncUIControls();
+        renderCanvas();
+      });
+    });
+
+    document.querySelectorAll(".bg-preset").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.bgColor = btn.dataset.bg;
+        syncUIControls();
+        renderCanvas();
+      });
+    });
+
+    el.bgColor.addEventListener("input", (e) => {
+      state.bgColor = e.target.value;
+      syncUIControls();
+      renderCanvas();
+    });
+
+    el.textColor.addEventListener("input", (e) => {
+      state.textColor = e.target.value;
+      renderCanvas();
+    });
+
+    function downloadPNG() {
+      try {
+        scanScreenDimensionsInternal();
+        renderCanvas();
+        const dataUrl = canvas.toDataURL("image/png");
+        const link = document.createElement("a");
+        const safeBank = (state.bankName || "vietqr").toLowerCase().replace(/[^a-z0-9]+/g, "_") || "vietqr";
+        link.download = `qr_${safeBank}_${canvas.width}x${canvas.height}.png`;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast("Đã tải ảnh PNG");
+      } catch (err) {
+        showToast("Không thể xuất ảnh PNG");
+      }
+    }
+
+    document.getElementById("btnDownloadBottom").addEventListener("click", downloadPNG);
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      Object.assign(state, DEFAULTS);
+      state.logoImage = null;
+      el.logoFile.value = "";
+      closeDropdown();
+      scanScreenDimensionsInternal();
+      syncUIControls();
+      renderCanvas();
+      showToast("Đã đặt lại");
+    });
+
+    window.addEventListener("load", () => {
+      scanScreenDimensionsInternal();
+      syncUIControls();
+      renderCanvas();
+    });
+  </script>
+</body>
+</html>
