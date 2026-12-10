@@ -215,6 +215,65 @@
           </label>
         </div>
       </div>
+
+      <!-- Vị trí chữ & vị trí QR lên/xuống -->
+      <div class="border-t border-[#EFE7D6] pt-4 grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-medium text-[#5A4F42] mr-1">Vị trí chữ:</span>
+          <button
+            type="button"
+            data-text-pos="bottom"
+            class="text-pos-btn py-1.5 px-3 rounded-xl border border-[#9A5B2C] text-xs font-semibold bg-[#F4E8DA] text-[#7D471F] transition"
+          >
+            Dưới QR
+          </button>
+          <button
+            type="button"
+            data-text-pos="top"
+            class="text-pos-btn py-1.5 px-3 rounded-xl border border-[#D8CEB8] text-xs font-medium text-[#43382B] bg-[#FCF9F2] hover:bg-[#F2EAD9] transition"
+          >
+            Trên QR
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-medium text-[#5A4F42]">Vị trí QR:</span>
+          <button
+            id="btnQrUp"
+            type="button"
+            title="Đẩy QR lên"
+            class="px-2.5 py-1.5 rounded-xl border border-[#D8CEB8] bg-[#FCF9F2] hover:bg-[#F2EAD9] text-xs font-medium text-[#43382B] transition"
+          >
+            ▲ Lên
+          </button>
+          <input
+            id="qrOffsetY"
+            type="range"
+            min="-35"
+            max="35"
+            step="1"
+            value="0"
+            aria-label="Điều chỉnh vị trí QR lên xuống"
+            class="flex-1 min-w-[110px] accent-[#9A5B2C] cursor-pointer"
+          />
+          <button
+            id="btnQrDown"
+            type="button"
+            title="Hạ QR xuống"
+            class="px-2.5 py-1.5 rounded-xl border border-[#D8CEB8] bg-[#FCF9F2] hover:bg-[#F2EAD9] text-xs font-medium text-[#43382B] transition"
+          >
+            ▼ Xuống
+          </button>
+          <button
+            id="btnQrCenter"
+            type="button"
+            title="Đưa QR về giữa"
+            class="px-2 py-1.5 rounded-xl bg-[#F2EAD9] hover:bg-[#E7DCC6] text-[11px] font-semibold text-[#43382B] transition"
+          >
+            <span id="qrOffsetLabel">0%</span>
+          </button>
+        </div>
+      </div>
     </section>
 
     <!-- XEM TRƯỚC TRỰC TIẾP & NÚT TẢI Ở DƯỚI -->
@@ -699,7 +758,9 @@
       logoMargin: 36,
       logoPosition: "top-right",
       bgColor: "#FFFFFF",
-      textColor: "#111111"
+      textColor: "#111111",
+      textPosition: "bottom",
+      qrOffsetY: 0
     };
 
     const state = {
@@ -725,6 +786,8 @@
       logoControlsPanel: document.getElementById("logoControlsPanel"),
       bgColor: document.getElementById("bgColor"),
       textColor: document.getElementById("textColor"),
+      qrOffsetY: document.getElementById("qrOffsetY"),
+      qrOffsetLabel: document.getElementById("qrOffsetLabel"),
       payloadPreview: document.getElementById("payloadPreview"),
       toastBox: document.getElementById("toastBox")
     };
@@ -1038,11 +1101,27 @@
       ctx.fillStyle = state.bgColor;
       ctx.fillRect(0, 0, SCREEN_W, SCREEN_H);
 
-      const { qrSize, qrX, qrY, fSize, lineGap, textTopGap, sideMargin } = layout;
-
-      // 2. Khung nền trắng bo góc tự động phía sau mã QR
+      const { qrSize, qrX, fSize, lineGap, textTopGap, sideMargin } = layout;
       const cardPad = Math.max(8, Math.round(qrSize * 0.02));
       const cardRadius = Math.max(16, Math.round(qrSize * 0.042));
+
+      const lines = [];
+      if (state.bankName.trim()) lines.push(`Ngân hàng: ${state.bankName.trim()}`);
+      if (state.accountName.trim()) lines.push(`Người nhận: ${state.accountName.trim()}`);
+      if (state.accountNumber.trim()) lines.push(`Số tài khoản: ${state.accountNumber.trim()}`);
+
+      const actualTextBlockH = lines.length > 0 ? (lines.length - 1) * lineGap + fSize : 0;
+      const textIsTop = state.textPosition === "top";
+      const totalGroupH = qrSize + (lines.length > 0 ? textTopGap + actualTextBlockH : 0);
+      const offsetPx = Math.round(((Number(state.qrOffsetY) || 0) / 100) * SCREEN_H);
+      const minGroupY = 16 + cardPad;
+      const maxGroupY = Math.max(minGroupY, SCREEN_H - totalGroupH - 16 - cardPad);
+      const groupY = Math.max(minGroupY, Math.min(maxGroupY, layout.qrY + offsetPx));
+
+      const qrY = textIsTop && lines.length > 0 ? groupY + actualTextBlockH + textTopGap : groupY;
+      const startY = textIsTop ? groupY : qrY + qrSize + textTopGap;
+
+      // 2. Khung nền trắng bo góc tự động phía sau mã QR
       ctx.save();
       ctx.shadowColor = "rgba(15, 23, 42, 0.06)";
       ctx.shadowBlur = Math.max(12, Math.round(SCREEN_W * 0.032));
@@ -1088,20 +1167,11 @@
         ctx.fillText("Không thể tạo mã QR với dữ liệu này", SCREEN_W / 2, qrY + qrSize / 2);
       }
 
-      // 4. Vẽ thông tin phía dưới mã QR
-      const lines = [];
-      if (state.bankName.trim()) lines.push(`Ngân hàng: ${state.bankName.trim()}`);
-      if (state.accountName.trim()) lines.push(`Người nhận: ${state.accountName.trim()}`);
-      if (state.accountNumber.trim()) lines.push(`Số tài khoản: ${state.accountNumber.trim()}`);
-
+      // 4. Vẽ thông tin ở trên hoặc dưới mã QR
       ctx.save();
       ctx.fillStyle = state.textColor;
       ctx.font = `700 ${fSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
       ctx.textBaseline = "top";
-
-      const startY = qrY + qrSize + textTopGap;
-      const countForBottom = Math.max(1, lines.length);
-      const textBottomY = startY + (countForBottom - 1) * lineGap + fSize;
 
       ctx.textAlign = "left";
       const textX = Math.max(qrX, sideMargin);
@@ -1109,6 +1179,11 @@
         ctx.fillText(line, textX, startY + idx * lineGap, SCREEN_W - textX - sideMargin);
       });
       ctx.restore();
+
+      const contentTop = textIsTop && lines.length > 0 ? startY : qrY - cardPad;
+      const contentBottom = !textIsTop && lines.length > 0
+        ? startY + (lines.length - 1) * lineGap + fSize
+        : qrY + qrSize + cardPad;
 
       // 5. Vẽ logo bo góc 40px mịn ở 1 trong 6 vị trí khi đã chọn ảnh
       const logoImg = state.logoImage;
@@ -1132,12 +1207,11 @@
           logoX = SCREEN_W - drawW - margin;
         }
 
-        const cardTop = qrY - cardPad;
         let logoY;
         if (!isBottom) {
-          logoY = Math.max(margin, cardTop - drawH - Math.max(16, Math.round(SCREEN_H * 0.015)));
+          logoY = Math.max(margin, contentTop - drawH - Math.max(16, Math.round(SCREEN_H * 0.015)));
         } else {
-          const minBottomY = textBottomY + Math.max(16, Math.round(SCREEN_H * 0.015));
+          const minBottomY = contentBottom + Math.max(16, Math.round(SCREEN_H * 0.015));
           const preferredBottomY = SCREEN_H - drawH - margin;
           logoY = Math.min(SCREEN_H - drawH - 12, Math.max(minBottomY, preferredBottomY));
         }
@@ -1181,6 +1255,17 @@
         btn.style.borderColor = active ? "#9A5B2C" : "#D8CEB8";
         btn.style.borderWidth = active ? "2px" : "1px";
       });
+
+      document.querySelectorAll(".text-pos-btn").forEach((btn) => {
+        const active = btn.dataset.textPos === state.textPosition;
+        btn.className = active
+          ? "text-pos-btn py-1.5 px-3 rounded-xl border border-[#9A5B2C] text-xs font-semibold bg-[#F4E8DA] text-[#7D471F] transition"
+          : "text-pos-btn py-1.5 px-3 rounded-xl border border-[#D8CEB8] text-xs font-medium text-[#43382B] bg-[#FCF9F2] hover:bg-[#F2EAD9] transition";
+      });
+
+      const offsetVal = Number(state.qrOffsetY) || 0;
+      el.qrOffsetY.value = String(offsetVal);
+      el.qrOffsetLabel.textContent = offsetVal > 0 ? `+${offsetVal}%` : `${offsetVal}%`;
     }
 
     el.accountName.addEventListener("input", (e) => {
@@ -1245,6 +1330,38 @@
 
     el.textColor.addEventListener("input", (e) => {
       state.textColor = e.target.value;
+      renderCanvas();
+    });
+
+    document.querySelectorAll(".text-pos-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.textPosition = btn.dataset.textPos;
+        syncUIControls();
+        renderCanvas();
+      });
+    });
+
+    el.qrOffsetY.addEventListener("input", (e) => {
+      state.qrOffsetY = Number(e.target.value) || 0;
+      syncUIControls();
+      renderCanvas();
+    });
+
+    document.getElementById("btnQrUp").addEventListener("click", () => {
+      state.qrOffsetY = Math.max(-35, (Number(state.qrOffsetY) || 0) - 2);
+      syncUIControls();
+      renderCanvas();
+    });
+
+    document.getElementById("btnQrDown").addEventListener("click", () => {
+      state.qrOffsetY = Math.min(35, (Number(state.qrOffsetY) || 0) + 2);
+      syncUIControls();
+      renderCanvas();
+    });
+
+    document.getElementById("btnQrCenter").addEventListener("click", () => {
+      state.qrOffsetY = 0;
+      syncUIControls();
       renderCanvas();
     });
 
