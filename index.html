@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tạo QR nhận tiền</title>
+  <title>Tạo VietQR</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     * {
@@ -28,39 +28,6 @@
       background-color: #D6C9B2;
       border-radius: 999px;
     }
-    .panel-3d {
-      box-shadow: 0 6px 0 #E4D9C3, 0 14px 28px rgba(43, 36, 27, 0.09);
-    }
-    .text-3d {
-      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9), 0 3px 6px rgba(43, 36, 27, 0.14);
-    }
-    .label-3d {
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
-    }
-    .input-3d {
-      box-shadow: inset 0 2px 4px rgba(43, 36, 27, 0.06), 0 1px 0 rgba(255, 255, 255, 0.85);
-    }
-    .btn-3d {
-      box-shadow: 0 3px 0 #D2C5AE, 0 5px 10px rgba(43, 36, 27, 0.08);
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
-    }
-    .btn-3d:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #D2C5AE, 0 2px 4px rgba(43, 36, 27, 0.08);
-    }
-    .btn-3d-active {
-      box-shadow: 0 3px 0 #B87B49, 0 5px 12px rgba(154, 91, 44, 0.18);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-    .btn-3d-primary {
-      box-shadow: 0 4px 0 #6E3E1A, 0 10px 20px rgba(154, 91, 44, 0.28);
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
-    }
-    .btn-3d-primary:active {
-      transform: translateY(2px);
-      box-shadow: 0 2px 0 #6E3E1A, 0 4px 10px rgba(154, 91, 44, 0.24);
-    }
   </style>
 </head>
 <body class="bg-[#F7F2E8] text-[#2B241B] min-h-screen">
@@ -72,13 +39,13 @@
 
   <main class="max-w-5xl mx-auto px-4 py-5">
     <!-- BẢNG ĐIỀU KHIỂN -->
-    <section class="bg-[#FCF9F2] rounded-3xl border border-[#E2D7C0] panel-3d p-5 sm:p-7 space-y-6">
+    <section class="bg-[#FCF9F2] rounded-3xl border border-[#E2D7C0] shadow-xs p-5 sm:p-7 space-y-6">
       <div class="flex items-center justify-between gap-2 border-b border-[#EFE7D6] pb-3.5">
-        <h2 class="text-xl sm:text-2xl font-extrabold text-[#2B241B] tracking-tight text-3d">Thông tin</h2>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-[#2B241B] tracking-tight">Thông tin</h2>
         <button
           id="btnReset"
           type="button"
-          class="shrink-0 px-3.5 py-1.5 text-sm font-bold text-[#43382B] bg-[#F4ECE0] hover:bg-[#EAE0CE] border border-[#D8CEB8] rounded-xl btn-3d"
+          class="shrink-0 px-3.5 py-1.5 text-sm font-bold text-[#43382B] bg-[#F4ECE0] hover:bg-[#EAE0CE] border border-[#D8CEB8] rounded-xl transition"
         >
           Đặt lại
         </button>
@@ -88,7 +55,7 @@
         <!-- Cột trái: Thông tin ngân hàng / ví & tài khoản -->
         <div class="space-y-4">
           <div class="relative" id="bankComboboxContainer">
-            <label for="bankComboInput" class="block text-base font-bold text-[#2B241B] mb-1.5 label-3d">
+            <label for="bankComboInput" class="block text-base font-bold text-[#2B241B] mb-1.5">
               Chọn ngân hàng/ví
             </label>
             <div class="relative flex items-center">
@@ -97,7 +64,7 @@
                 type="text"
                 autocomplete="off"
                 placeholder="Chọn ngân hàng/ví"
-                class="w-full rounded-xl border-2 border-[#D8CEB8] bg-[#FFFDF9] pl-4 pr-16 py-3 text-base font-bold text-[#2B241B] input-3d focus:border-[#9A5B2C] focus:ring-2 focus:ring-[#9A5B2C]/20 focus:outline-none transition"
+                class="w-full rounded-xl border-2 border-[#D8CEB8] bg-[#FFFDF9] pl-4 pr-16 py-3 text-base font-bold text-[#2B241B] focus:border-[#9A5B2C] focus:ring-2 focus:ring-[#9A5B2C]/20 focus:outline-none transition"
               />
               <button
                 id="btnClearSearch"
@@ -128,7 +95,7 @@
           </div>
 
           <div>
-            <label for="accountName" class="block text-base font-bold text-[#2B241B] mb-1.5 label-3d">
+            <label for="accountName" class="block text-base font-bold text-[#2B241B] mb-1.5">
               Nhập tên người nhận
             </label>
             <input
@@ -136,12 +103,12 @@
               type="text"
               value=""
               placeholder="Nhập tên người nhận"
-              class="w-full rounded-xl border-2 border-[#D8CEB8] bg-[#FFFDF9] text-[#2B241B] px-4 py-3 text-base font-bold input-3d focus:border-[#9A5B2C] focus:ring-2 focus:ring-[#9A5B2C]/20 focus:outline-none transition"
+              class="w-full rounded-xl border-2 border-[#D8CEB8] bg-[#FFFDF9] text-[#2B241B] px-4 py-3 text-base font-bold focus:border-[#9A5B2C] focus:ring-2 focus:ring-[#9A5B2C]/20 focus:outline-none transition"
             />
           </div>
 
           <div>
-            <label for="accountNumber" class="block text-base font-bold text-[#2B241B] mb-1.5 label-3d">
+            <label for="accountNumber" class="block text-base font-bold text-[#2B241B] mb-1.5">
               Nhập số tài khoản
             </label>
             <input
@@ -149,7 +116,7 @@
               type="text"
               value=""
               placeholder="Nhập số tài khoản"
-              class="w-full rounded-xl border-2 border-[#D8CEB8] bg-[#FFFDF9] text-[#2B241B] px-4 py-3 text-base font-bold font-mono input-3d focus:border-[#9A5B2C] focus:ring-2 focus:ring-[#9A5B2C]/20 focus:outline-none transition"
+              class="w-full rounded-xl border-2 border-[#D8CEB8] bg-[#FFFDF9] text-[#2B241B] px-4 py-3 text-base font-bold font-mono focus:border-[#9A5B2C] focus:ring-2 focus:ring-[#9A5B2C]/20 focus:outline-none transition"
             />
           </div>
         </div>
@@ -160,28 +127,18 @@
             <div id="logoGalleryGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2">
-            <button
-              id="btnClearLogo"
-              type="button"
-              class="hidden px-4 py-2 rounded-xl bg-[#F2EAD9] hover:bg-[#E7DCC6] border border-[#D8CEB8] text-[#2B241B] text-sm font-bold btn-3d"
-            >
-              Xóa logo
-            </button>
-          </div>
-
           <div id="logoControlsPanel" class="hidden space-y-3 pt-1 bg-[#F7F2E8] p-3.5 rounded-2xl border border-[#E6DEC8]">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-sm font-bold text-[#2B241B] label-3d">Vị trí logo</span>
+              <span class="text-sm font-bold text-[#2B241B]">Vị trí logo</span>
               <button
                 id="btnToggleLogoRound"
                 type="button"
-                class="px-3 py-1.5 rounded-xl border-2 border-[#9A5B2C] text-xs sm:text-sm font-extrabold bg-[#F4E8DA] text-[#7D471F] btn-3d-active"
+                class="px-3 py-1.5 rounded-xl border border-[#D8CEB8] text-xs sm:text-sm font-bold text-[#2B241B] bg-[#FCF9F2] hover:bg-[#F2EAD9] transition"
               >
-                Bo 4 góc: Bật
+                Bo 4 góc: Tắt
               </button>
             </div>
-            <div class="grid grid-cols-3 gap-2" id="logoPositionGroup">
+            <div class="grid grid-cols-3 gap-2">
               <button
                 type="button"
                 data-pos="top-left"
@@ -229,98 +186,48 @@
         </div>
       </div>
 
-      <!-- Màu nền & màu chữ -->
-      <div class="border-t border-[#EFE7D6] pt-4 space-y-3">
-        <div class="flex items-center justify-between sm:justify-start gap-2">
-          <span class="text-sm font-bold text-[#2B241B] shrink-0 whitespace-nowrap label-3d">Màu nền:</span>
-          <div class="flex items-center gap-1.5 sm:gap-2.5">
-            <button type="button" data-bg="#FFFFFF" title="Trắng tinh" class="bg-preset w-6 h-6 sm:w-8 sm:h-8 rounded-full border-2 border-[#9A5B2C] shadow-xs shrink-0" style="background:#FFFFFF"></button>
-            <button type="button" data-bg="#FFF0F6" title="Hồng phấn MoMo" class="bg-preset w-6 h-6 sm:w-8 sm:h-8 rounded-full border border-[#D8CEB8] shadow-xs shrink-0" style="background:#FFF0F6"></button>
-            <button type="button" data-bg="#EEF9F5" title="Xanh mint nhạt" class="bg-preset w-6 h-6 sm:w-8 sm:h-8 rounded-full border border-[#D8CEB8] shadow-xs shrink-0" style="background:#EEF9F5"></button>
-            <button type="button" data-bg="#FFF9EB" title="Kem ngà ấm" class="bg-preset w-6 h-6 sm:w-8 sm:h-8 rounded-full border border-[#D8CEB8] shadow-xs shrink-0" style="background:#FFF9EB"></button>
-            <button type="button" data-bg="#EEF5FF" title="Xanh da trời nhạt" class="bg-preset w-6 h-6 sm:w-8 sm:h-8 rounded-full border border-[#D8CEB8] shadow-xs shrink-0" style="background:#EEF5FF"></button>
-            <button type="button" data-bg="#F4EFFF" title="Tím oải hương nhạt" class="bg-preset w-6 h-6 sm:w-8 sm:h-8 rounded-full border border-[#D8CEB8] shadow-xs shrink-0" style="background:#F4EFFF"></button>
-          </div>
-        </div>
-
-        <div class="flex items-center justify-between sm:justify-start gap-3 sm:gap-6">
-          <label class="inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-bold text-[#2B241B] cursor-pointer whitespace-nowrap label-3d">
-            <span>Nền tùy chọn:</span>
-            <input id="bgColor" type="color" value="#FFFFFF" class="w-8 h-8 rounded-lg border border-[#D8CEB8] cursor-pointer bg-transparent shrink-0" />
-          </label>
-
-          <label class="inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-bold text-[#2B241B] cursor-pointer whitespace-nowrap label-3d">
-            <span>Màu chữ:</span>
-            <input id="textColor" type="color" value="#111111" class="w-8 h-8 rounded-lg border border-[#D8CEB8] cursor-pointer bg-transparent shrink-0" />
-          </label>
-        </div>
-      </div>
-
       <!-- Vị trí chữ & vị trí QR lên/xuống -->
       <div class="border-t border-[#EFE7D6] pt-4 grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
         <div class="flex items-center justify-between sm:justify-start gap-2">
-          <span class="text-sm font-bold text-[#2B241B] shrink-0 label-3d">Vị trí chữ:</span>
+          <span class="text-sm font-bold text-[#2B241B] shrink-0">Vị trí chữ:</span>
           <div class="flex items-center gap-2 shrink-0">
             <button
               type="button"
               data-text-pos="bottom"
-              class="text-pos-btn py-2 px-3.5 rounded-xl border-2 border-[#9A5B2C] text-sm font-extrabold bg-[#F4E8DA] text-[#7D471F] btn-3d-active shrink-0"
+              class="text-pos-btn py-2 px-3.5 rounded-xl border-2 border-[#9A5B2C] text-sm font-extrabold bg-[#F4E8DA] text-[#7D471F] transition shrink-0"
             >
               Dưới QR
             </button>
             <button
               type="button"
               data-text-pos="top"
-              class="text-pos-btn py-2 px-3.5 rounded-xl border border-[#D8CEB8] text-sm font-bold text-[#2B241B] bg-[#FCF9F2] hover:bg-[#F2EAD9] btn-3d shrink-0"
+              class="text-pos-btn py-2 px-3.5 rounded-xl border border-[#D8CEB8] text-sm font-bold text-[#2B241B] bg-[#FCF9F2] hover:bg-[#F2EAD9] transition shrink-0"
             >
               Trên QR
             </button>
           </div>
         </div>
 
-        <div class="space-y-2.5">
-          <div class="flex items-center justify-between sm:justify-start gap-2">
-            <span class="text-sm font-bold text-[#2B241B] shrink-0 label-3d">Vị trí QR:</span>
-            <div class="flex items-center gap-2 shrink-0">
-              <button
-                id="btnQrUp"
-                type="button"
-                title="Đẩy QR lên"
-                class="py-2 px-3.5 rounded-xl border border-[#D8CEB8] bg-[#FCF9F2] hover:bg-[#F2EAD9] text-sm font-bold text-[#2B241B] btn-3d shrink-0"
-              >
-                ▲ Lên
-              </button>
-              <button
-                id="btnQrDown"
-                type="button"
-                title="Hạ QR xuống"
-                class="py-2 px-3.5 rounded-xl border border-[#D8CEB8] bg-[#FCF9F2] hover:bg-[#F2EAD9] text-sm font-bold text-[#2B241B] btn-3d shrink-0"
-              >
-                ▼ Xuống
-              </button>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-3">
-            <input
-              id="qrOffsetY"
-              type="range"
-              min="-35"
-              max="35"
-              step="1"
-              value="0"
-              aria-label="Điều chỉnh vị trí QR lên xuống"
-              class="flex-1 min-w-0 accent-[#9A5B2C] cursor-pointer"
-            />
-            <button
-              id="btnQrCenter"
-              type="button"
-              title="Đưa QR về giữa"
-              class="shrink-0 px-3 py-1.5 rounded-xl bg-[#F2EAD9] hover:bg-[#E7DCC6] border border-[#D8CEB8] text-xs font-extrabold text-[#2B241B] btn-3d whitespace-nowrap"
-            >
-              <span id="qrOffsetLabel">0%</span>
-            </button>
-          </div>
+        <div class="flex items-center gap-2.5">
+          <span class="text-sm font-bold text-[#2B241B] shrink-0 whitespace-nowrap">Vị trí QR:</span>
+          <input
+            id="qrOffsetY"
+            type="range"
+            min="-35"
+            max="35"
+            step="1"
+            value="0"
+            aria-label="Điều chỉnh vị trí QR lên xuống"
+            class="flex-1 min-w-0 accent-[#9A5B2C] cursor-pointer"
+          />
+          <button
+            id="btnQrCenter"
+            type="button"
+            title="Đưa QR về giữa"
+            class="shrink-0 px-3 py-1.5 rounded-xl bg-[#F2EAD9] hover:bg-[#E7DCC6] border border-[#D8CEB8] text-xs font-extrabold text-[#2B241B] transition whitespace-nowrap"
+          >
+            <span id="qrOffsetLabel">0%</span>
+          </button>
         </div>
       </div>
 
@@ -351,7 +258,7 @@
         <button
           id="btnDownloadBottom"
           type="button"
-          class="px-7 py-3.5 text-base sm:text-lg font-extrabold text-[#FFFDF9] bg-[#9A5B2C] hover:bg-[#824B22] rounded-2xl btn-3d-primary flex items-center gap-2.5"
+          class="px-7 py-3.5 text-base sm:text-lg font-extrabold text-[#FFFDF9] bg-[#9A5B2C] hover:bg-[#824B22] rounded-2xl shadow-xs active:scale-[0.99] transition flex items-center gap-2.5"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
@@ -701,90 +608,90 @@
     // =========================================================================
     const VIETQR_INSTITUTIONS = [
       // Ví điện tử & Trung gian thanh toán
-      { id: "momo", group: "Ví điện tử", label: "MoMo", displayName: "MOMO", bin: "971025", keywords: "momo vi momo" , domain: "momo.vn" , fullName: "Ví điện tử MoMo" },
-      { id: "zalopay", group: "Ví điện tử", label: "ZaloPay", displayName: "ZALOPAY", bin: "971101", keywords: "zalopay zalo pay" , domain: "zalopay.vn" , fullName: "Ví điện tử ZaloPay" },
-      { id: "viettel_money", group: "Ví điện tử", label: "Viettel Money", displayName: "VIETTEL MONEY", bin: "971005", keywords: "viettel money viettelpay" , domain: "viettelmoney.vn" , fullName: "Hệ sinh thái tài chính số Viettel Money" },
-      { id: "vnpay", group: "Ví điện tử", label: "VNPay", displayName: "VNPAY", bin: "971006", keywords: "vnpay vn pay" , domain: "vnpay.vn" , fullName: "Ví điện tử VNPAY" },
-      { id: "vnpt_money", group: "Ví điện tử", label: "VNPT Money", displayName: "VNPT MONEY", bin: "971011", keywords: "vnpt money vnptpay" , domain: "vnptmoney.vn" , fullName: "Ví điện tử VNPT Money" },
-      { id: "shopeepay", group: "Ví điện tử", label: "ShopeePay", displayName: "SHOPEEPAY", bin: "971035", keywords: "shopeepay airpay shopee" , domain: "shopeepay.vn" , fullName: "Ví điện tử ShopeePay" },
-      { id: "foxpay", group: "Ví điện tử", label: "Foxpay", displayName: "FOXPAY", bin: "971027", keywords: "foxpay fpt" , domain: "foxpay.vn" , fullName: "Ví điện tử Foxpay (FPT)" },
-      { id: "payoo", group: "Ví điện tử", label: "Payoo", displayName: "PAYOO", bin: "971034", keywords: "payoo" , domain: "payoo.vn" , fullName: "Ví điện tử Payoo" },
-      { id: "appotapay", group: "Ví điện tử", label: "AppotaPay", displayName: "APPOTAPAY", bin: "971026", keywords: "appotapay appota" , domain: "appotapay.com" , fullName: "Ví điện tử AppotaPay" },
-      { id: "pvcombank_pay", group: "Ví điện tử", label: "PVcomBank Pay", displayName: "PVCOMBANK PAY", bin: "971133", keywords: "pvcombank pay" , domain: "pvcombank.com.vn" , fullName: "Ví điện tử PVcomBank Pay" },
+      { id: "momo", label: "MoMo", displayName: "MOMO", bin: "971025", keywords: "momo vi momo" , domain: "momo.vn" , fullName: "Ví điện tử MoMo" },
+      { id: "zalopay", label: "ZaloPay", displayName: "ZALOPAY", bin: "971101", keywords: "zalopay zalo pay" , domain: "zalopay.vn" , fullName: "Ví điện tử ZaloPay" },
+      { id: "viettel_money", label: "Viettel Money", displayName: "VIETTEL MONEY", bin: "971005", keywords: "viettel money viettelpay" , domain: "viettelmoney.vn" , fullName: "Hệ sinh thái tài chính số Viettel Money" },
+      { id: "vnpay", label: "VNPay", displayName: "VNPAY", bin: "971006", keywords: "vnpay vn pay" , domain: "vnpay.vn" , fullName: "Ví điện tử VNPAY" },
+      { id: "vnpt_money", label: "VNPT Money", displayName: "VNPT MONEY", bin: "971011", keywords: "vnpt money vnptpay" , domain: "vnptmoney.vn" , fullName: "Ví điện tử VNPT Money" },
+      { id: "shopeepay", label: "ShopeePay", displayName: "SHOPEEPAY", bin: "971035", keywords: "shopeepay airpay shopee" , domain: "shopeepay.vn" , fullName: "Ví điện tử ShopeePay" },
+      { id: "foxpay", label: "Foxpay", displayName: "FOXPAY", bin: "971027", keywords: "foxpay fpt" , domain: "foxpay.vn" , fullName: "Ví điện tử Foxpay (FPT)" },
+      { id: "payoo", label: "Payoo", displayName: "PAYOO", bin: "971034", keywords: "payoo" , domain: "payoo.vn" , fullName: "Ví điện tử Payoo" },
+      { id: "appotapay", label: "AppotaPay", displayName: "APPOTAPAY", bin: "971026", keywords: "appotapay appota" , domain: "appotapay.com" , fullName: "Ví điện tử AppotaPay" },
+      { id: "pvcombank_pay", label: "PVcomBank Pay", displayName: "PVCOMBANK PAY", bin: "971133", keywords: "pvcombank pay" , domain: "pvcombank.com.vn" , fullName: "Ví điện tử PVcomBank Pay" },
 
       // Ngân hàng số
-      { id: "cake", group: "Ngân hàng số", label: "Cake by VPBank", displayName: "CAKE BY VPBANK", bin: "546034", keywords: "cake vpbank" , domain: "cake.vn" , fullName: "Ngân hàng số Cake by VPBank" },
-      { id: "ubank", group: "Ngân hàng số", label: "Ubank by VPBank", displayName: "UBANK BY VPBANK", bin: "546035", keywords: "ubank vpbank" , domain: "ubank.vn" , fullName: "Ngân hàng số Ubank by VPBank" },
-      { id: "timo", group: "Ngân hàng số", label: "Timo", displayName: "TIMO", bin: "963388", keywords: "timo ban viet" , domain: "timo.vn" , fullName: "Ngân hàng số Timo by BVBank" },
-      { id: "liobank", group: "Ngân hàng số", label: "Liobank", displayName: "LIOBANK", bin: "963369", keywords: "liobank lio ocb" , domain: "liobank.vn" , fullName: "Ngân hàng số Liobank by OCB" },
-      { id: "tnex", group: "Ngân hàng số", label: "TNEX", displayName: "TNEX", bin: "963326", keywords: "tnex msb" , domain: "tnex.com.vn" , fullName: "Ngân hàng số TNEX by MSB" },
-      { id: "umee", group: "Ngân hàng số", label: "UMEE", displayName: "UMEE", bin: "963399", keywords: "umee kienlongbank" , domain: "kienlongbank.com" , fullName: "Ngân hàng số UMEE by KienlongBank" },
-      { id: "vikki", group: "Ngân hàng số", label: "Vikki Digital Bank", displayName: "VIKKI", bin: "963311", keywords: "vikki donga dong a" , domain: "vikkibank.vn" , fullName: "Ngân hàng TNHH MTV Số Vikki" },
+      { id: "cake", label: "Cake by VPBank", displayName: "CAKE BY VPBANK", bin: "546034", keywords: "cake vpbank" , domain: "cake.vn" , fullName: "Ngân hàng số Cake by VPBank" },
+      { id: "ubank", label: "Ubank by VPBank", displayName: "UBANK BY VPBANK", bin: "546035", keywords: "ubank vpbank" , domain: "ubank.vn" , fullName: "Ngân hàng số Ubank by VPBank" },
+      { id: "timo", label: "Timo", displayName: "TIMO", bin: "963388", keywords: "timo ban viet" , domain: "timo.vn" , fullName: "Ngân hàng số Timo by BVBank" },
+      { id: "liobank", label: "Liobank", displayName: "LIOBANK", bin: "963369", keywords: "liobank lio ocb" , domain: "liobank.vn" , fullName: "Ngân hàng số Liobank by OCB" },
+      { id: "tnex", label: "TNEX", displayName: "TNEX", bin: "963326", keywords: "tnex msb" , domain: "tnex.com.vn" , fullName: "Ngân hàng số TNEX by MSB" },
+      { id: "umee", label: "UMEE", displayName: "UMEE", bin: "963399", keywords: "umee kienlongbank" , domain: "kienlongbank.com" , fullName: "Ngân hàng số UMEE by KienlongBank" },
+      { id: "vikki", label: "Vikki Digital Bank", displayName: "VIKKI", bin: "963311", keywords: "vikki donga dong a" , domain: "vikkibank.vn" , fullName: "Ngân hàng TNHH MTV Số Vikki" },
 
       // Ngân hàng Việt Nam
-      { id: "vcb", group: "Ngân hàng Việt Nam", label: "Vietcombank (VCB)", displayName: "VIETCOMBANK", bin: "970436", keywords: "vcb vietcombank ngoai thuong" , domain: "vietcombank.com.vn" , fullName: "Ngân hàng TMCP Ngoại thương Việt Nam" },
-      { id: "bidv", group: "Ngân hàng Việt Nam", label: "BIDV", displayName: "BIDV", bin: "970418", keywords: "bidv dau tu va phat trien" , domain: "bidv.com.vn" , fullName: "Ngân hàng TMCP Đầu tư và Phát triển Việt Nam" },
-      { id: "ctg", group: "Ngân hàng Việt Nam", label: "VietinBank (CTG)", displayName: "VIETINBANK", bin: "970415", keywords: "ctg vietinbank cong thuong" , domain: "vietinbank.vn" , fullName: "Ngân hàng TMCP Công thương Việt Nam" },
-      { id: "agribank", group: "Ngân hàng Việt Nam", label: "Agribank", displayName: "AGRIBANK", bin: "970405", keywords: "agribank nong nghiep" , domain: "agribank.com.vn" , fullName: "Ngân hàng Nông nghiệp và Phát triển Nông thôn Việt Nam" },
-      { id: "mb", group: "Ngân hàng Việt Nam", label: "MB Bank", displayName: "MB BANK", bin: "970422", keywords: "mb mbbank quan doi" , domain: "mbbank.com.vn" , fullName: "Ngân hàng TMCP Quân đội" },
-      { id: "tcb", group: "Ngân hàng Việt Nam", label: "Techcombank (TCB)", displayName: "TECHCOMBANK", bin: "970407", keywords: "tcb techcombank ky thuong" , domain: "techcombank.com" , fullName: "Ngân hàng TMCP Kỹ thương Việt Nam" },
-      { id: "acb", group: "Ngân hàng Việt Nam", label: "ACB", displayName: "ACB", bin: "970416", keywords: "acb a chau" , domain: "acb.com.vn" , fullName: "Ngân hàng TMCP Á Châu" },
-      { id: "vpb", group: "Ngân hàng Việt Nam", label: "VPBank", displayName: "VPBANK", bin: "970432", keywords: "vpb vpbank thinh vuong" , domain: "vpbank.com.vn" , fullName: "Ngân hàng TMCP Việt Nam Thịnh Vượng" },
-      { id: "tpb", group: "Ngân hàng Việt Nam", label: "TPBank", displayName: "TPBANK", bin: "970423", keywords: "tpb tpbank tien phong" , domain: "tpb.vn" , fullName: "Ngân hàng TMCP Tiên Phong" },
-      { id: "stb", group: "Ngân hàng Việt Nam", label: "Sacombank (STB)", displayName: "SACOMBANK", bin: "970403", keywords: "stb sacombank sai gon thuong tin" , domain: "sacombank.com.vn" , fullName: "Ngân hàng TMCP Sài Gòn Thương Tín" },
-      { id: "hdb", group: "Ngân hàng Việt Nam", label: "HDBank", displayName: "HDBANK", bin: "970437", keywords: "hdb hdbank phat trien tphcm" , domain: "hdbank.com.vn" , fullName: "Ngân hàng TMCP Phát triển TP. Hồ Chí Minh" },
-      { id: "vib", group: "Ngân hàng Việt Nam", label: "VIB", displayName: "VIB", bin: "970441", keywords: "vib quoc te" , domain: "vib.com.vn" , fullName: "Ngân hàng TMCP Quốc tế Việt Nam" },
-      { id: "shb", group: "Ngân hàng Việt Nam", label: "SHB", displayName: "SHB", bin: "970443", keywords: "shb sai gon ha noi" , domain: "shb.com.vn" , fullName: "Ngân hàng TMCP Sài Gòn - Hà Nội" },
-      { id: "msb", group: "Ngân hàng Việt Nam", label: "MSB", displayName: "MSB", bin: "970426", keywords: "msb hang hai maritime" , domain: "msb.com.vn" , fullName: "Ngân hàng TMCP Hàng Hải Việt Nam" },
-      { id: "ocb", group: "Ngân hàng Việt Nam", label: "OCB", displayName: "OCB", bin: "970448", keywords: "ocb phuong dong" , domain: "ocb.com.vn" , fullName: "Ngân hàng TMCP Phương Đông" },
-      { id: "seab", group: "Ngân hàng Việt Nam", label: "SeABank", displayName: "SEABANK", bin: "970440", keywords: "seab seabank dong nam a" , domain: "seabank.com.vn" , fullName: "Ngân hàng TMCP Đông Nam Á" },
-      { id: "eib", group: "Ngân hàng Việt Nam", label: "Eximbank (EIB)", displayName: "EXIMBANK", bin: "970431", keywords: "eib eximbank xuat nhap khau" , domain: "eximbank.com.vn" , fullName: "Ngân hàng TMCP Xuất Nhập khẩu Việt Nam" },
-      { id: "lpb", group: "Ngân hàng Việt Nam", label: "LPBank / LienVietPostBank", displayName: "LPBANK", bin: "970449", keywords: "lpb lpbank lienvietpostbank loc phat" , domain: "lpbank.com.vn" , fullName: "Ngân hàng TMCP Lộc Phát Việt Nam" },
-      { id: "nab", group: "Ngân hàng Việt Nam", label: "Nam A Bank", displayName: "NAM A BANK", bin: "970428", keywords: "nab nam a bank nama" , domain: "namabank.com.vn" , fullName: "Ngân hàng TMCP Nam Á" },
-      { id: "bab", group: "Ngân hàng Việt Nam", label: "Bac A Bank", displayName: "BAC A BANK", bin: "970409", keywords: "bab bac a bank baca" , domain: "baca-bank.vn" , fullName: "Ngân hàng TMCP Bắc Á" },
-      { id: "abb", group: "Ngân hàng Việt Nam", label: "ABBANK", displayName: "ABBANK", bin: "970425", keywords: "abb abbank an binh" , domain: "abbank.vn" , fullName: "Ngân hàng TMCP An Bình" },
-      { id: "pvcb", group: "Ngân hàng Việt Nam", label: "PVcomBank", displayName: "PVCOMBANK", bin: "970412", keywords: "pvcb pvcombank dai chung" , domain: "pvcombank.com.vn" , fullName: "Ngân hàng TMCP Đại Chúng Việt Nam" },
-      { id: "vietbank", group: "Ngân hàng Việt Nam", label: "VietBank", displayName: "VIETBANK", bin: "970433", keywords: "vietbank viet nam thuong tin" , domain: "vietbank.com.vn" , fullName: "Ngân hàng TMCP Việt Nam Thương Tín" },
-      { id: "bvb_vietcapital", group: "Ngân hàng Việt Nam", label: "BVBank (Bản Việt)", displayName: "BVBANK", bin: "970454", keywords: "bvbank ban viet vietcapital" , domain: "bvbank.net.vn" , fullName: "Ngân hàng TMCP Bản Việt" },
-      { id: "klb", group: "Ngân hàng Việt Nam", label: "KienlongBank", displayName: "KIENLONGBANK", bin: "970452", keywords: "klb kienlongbank kien long" , domain: "kienlongbank.com" , fullName: "Ngân hàng TMCP Kiên Long" },
-      { id: "bvb_baoviet", group: "Ngân hàng Việt Nam", label: "BaoViet Bank", displayName: "BAOVIET BANK", bin: "970438", keywords: "baoviet bank bao viet" , domain: "baovietbank.vn" , fullName: "Ngân hàng TMCP Bảo Việt" },
-      { id: "sgb", group: "Ngân hàng Việt Nam", label: "SaigonBank", displayName: "SAIGONBANK", bin: "970400", keywords: "sgb saigonbank" , domain: "saigonbank.com.vn" , fullName: "Ngân hàng TMCP Sài Gòn Công Thương" },
-      { id: "ncb", group: "Ngân hàng Việt Nam", label: "NCB", displayName: "NCB", bin: "970419", keywords: "ncb quoc dan" , domain: "ncb-bank.vn" , fullName: "Ngân hàng TMCP Quốc Dân" },
-      { id: "pgb", group: "Ngân hàng Việt Nam", label: "PGBank", displayName: "PGBANK", bin: "970430", keywords: "pgb pgbank petrolimex" , domain: "pgbank.com.vn" , fullName: "Ngân hàng TMCP Thịnh vượng và Phát triển" },
-      { id: "gpbank", group: "Ngân hàng Việt Nam", label: "GPBank", displayName: "GPBANK", bin: "970408", keywords: "gpbank dau khi" , domain: "gpbank.com.vn" , fullName: "Ngân hàng TNHH MTV Dầu khí Toàn cầu" },
-      { id: "mbv", group: "Ngân hàng Việt Nam", label: "MBV (OceanBank)", displayName: "MBV", bin: "970414", keywords: "mbv oceanbank dai duong" , domain: "oceanbank.vn" , fullName: "Ngân hàng TNHH MTV Việt Nam Hiện Đại" },
-      { id: "cbbank", group: "Ngân hàng Việt Nam", label: "VCBNeo / CBBank", displayName: "VCBNEO", bin: "970444", keywords: "vcbneo cbbank xay dung" , domain: "cbbank.vn" , fullName: "Ngân hàng TNHH MTV Ngoại thương Công nghệ số" },
-      { id: "dab", group: "Ngân hàng Việt Nam", label: "DongA Bank", displayName: "DONGA BANK", bin: "970406", keywords: "dab donga bank dong a" , domain: "dongabank.com.vn" , fullName: "Ngân hàng TMCP Đông Á" },
-      { id: "vab", group: "Ngân hàng Việt Nam", label: "VietABank", displayName: "VIETABANK", bin: "970427", keywords: "vab vietabank viet a" , domain: "vietabank.com.vn" , fullName: "Ngân hàng TMCP Việt Á" },
-      { id: "coopbank", group: "Ngân hàng Việt Nam", label: "Co-opBank", displayName: "CO-OPBANK", bin: "970446", keywords: "coopbank hop tac xa" , domain: "co-opbank.vn" , fullName: "Ngân hàng Hợp tác xã Việt Nam" },
-      { id: "vbsp", group: "Ngân hàng Việt Nam", label: "VBSP", displayName: "VBSP", bin: "999888", keywords: "vbsp chinh sach xa hoi" , domain: "vbsp.org.vn" , fullName: "Ngân hàng Chính sách Xã hội Việt Nam" },
+      { id: "vcb", label: "Vietcombank (VCB)", displayName: "VIETCOMBANK", bin: "970436", keywords: "vcb vietcombank ngoai thuong" , domain: "vietcombank.com.vn" , fullName: "Ngân hàng TMCP Ngoại thương Việt Nam" },
+      { id: "bidv", label: "BIDV", displayName: "BIDV", bin: "970418", keywords: "bidv dau tu va phat trien" , domain: "bidv.com.vn" , fullName: "Ngân hàng TMCP Đầu tư và Phát triển Việt Nam" },
+      { id: "ctg", label: "VietinBank (CTG)", displayName: "VIETINBANK", bin: "970415", keywords: "ctg vietinbank cong thuong" , domain: "vietinbank.vn" , fullName: "Ngân hàng TMCP Công thương Việt Nam" },
+      { id: "agribank", label: "Agribank", displayName: "AGRIBANK", bin: "970405", keywords: "agribank nong nghiep" , domain: "agribank.com.vn" , fullName: "Ngân hàng Nông nghiệp và Phát triển Nông thôn Việt Nam" },
+      { id: "mb", label: "MB Bank", displayName: "MB BANK", bin: "970422", keywords: "mb mbbank quan doi" , domain: "mbbank.com.vn" , fullName: "Ngân hàng TMCP Quân đội" },
+      { id: "tcb", label: "Techcombank (TCB)", displayName: "TECHCOMBANK", bin: "970407", keywords: "tcb techcombank ky thuong" , domain: "techcombank.com" , fullName: "Ngân hàng TMCP Kỹ thương Việt Nam" },
+      { id: "acb", label: "ACB", displayName: "ACB", bin: "970416", keywords: "acb a chau" , domain: "acb.com.vn" , fullName: "Ngân hàng TMCP Á Châu" },
+      { id: "vpb", label: "VPBank", displayName: "VPBANK", bin: "970432", keywords: "vpb vpbank thinh vuong" , domain: "vpbank.com.vn" , fullName: "Ngân hàng TMCP Việt Nam Thịnh Vượng" },
+      { id: "tpb", label: "TPBank", displayName: "TPBANK", bin: "970423", keywords: "tpb tpbank tien phong" , domain: "tpb.vn" , fullName: "Ngân hàng TMCP Tiên Phong" },
+      { id: "stb", label: "Sacombank (STB)", displayName: "SACOMBANK", bin: "970403", keywords: "stb sacombank sai gon thuong tin" , domain: "sacombank.com.vn" , fullName: "Ngân hàng TMCP Sài Gòn Thương Tín" },
+      { id: "hdb", label: "HDBank", displayName: "HDBANK", bin: "970437", keywords: "hdb hdbank phat trien tphcm" , domain: "hdbank.com.vn" , fullName: "Ngân hàng TMCP Phát triển TP. Hồ Chí Minh" },
+      { id: "vib", label: "VIB", displayName: "VIB", bin: "970441", keywords: "vib quoc te" , domain: "vib.com.vn" , fullName: "Ngân hàng TMCP Quốc tế Việt Nam" },
+      { id: "shb", label: "SHB", displayName: "SHB", bin: "970443", keywords: "shb sai gon ha noi" , domain: "shb.com.vn" , fullName: "Ngân hàng TMCP Sài Gòn - Hà Nội" },
+      { id: "msb", label: "MSB", displayName: "MSB", bin: "970426", keywords: "msb hang hai maritime" , domain: "msb.com.vn" , fullName: "Ngân hàng TMCP Hàng Hải Việt Nam" },
+      { id: "ocb", label: "OCB", displayName: "OCB", bin: "970448", keywords: "ocb phuong dong" , domain: "ocb.com.vn" , fullName: "Ngân hàng TMCP Phương Đông" },
+      { id: "seab", label: "SeABank", displayName: "SEABANK", bin: "970440", keywords: "seab seabank dong nam a" , domain: "seabank.com.vn" , fullName: "Ngân hàng TMCP Đông Nam Á" },
+      { id: "eib", label: "Eximbank (EIB)", displayName: "EXIMBANK", bin: "970431", keywords: "eib eximbank xuat nhap khau" , domain: "eximbank.com.vn" , fullName: "Ngân hàng TMCP Xuất Nhập khẩu Việt Nam" },
+      { id: "lpb", label: "LPBank / LienVietPostBank", displayName: "LPBANK", bin: "970449", keywords: "lpb lpbank lienvietpostbank loc phat" , domain: "lpbank.com.vn" , fullName: "Ngân hàng TMCP Lộc Phát Việt Nam" },
+      { id: "nab", label: "Nam A Bank", displayName: "NAM A BANK", bin: "970428", keywords: "nab nam a bank nama" , domain: "namabank.com.vn" , fullName: "Ngân hàng TMCP Nam Á" },
+      { id: "bab", label: "Bac A Bank", displayName: "BAC A BANK", bin: "970409", keywords: "bab bac a bank baca" , domain: "baca-bank.vn" , fullName: "Ngân hàng TMCP Bắc Á" },
+      { id: "abb", label: "ABBANK", displayName: "ABBANK", bin: "970425", keywords: "abb abbank an binh" , domain: "abbank.vn" , fullName: "Ngân hàng TMCP An Bình" },
+      { id: "pvcb", label: "PVcomBank", displayName: "PVCOMBANK", bin: "970412", keywords: "pvcb pvcombank dai chung" , domain: "pvcombank.com.vn" , fullName: "Ngân hàng TMCP Đại Chúng Việt Nam" },
+      { id: "vietbank", label: "VietBank", displayName: "VIETBANK", bin: "970433", keywords: "vietbank viet nam thuong tin" , domain: "vietbank.com.vn" , fullName: "Ngân hàng TMCP Việt Nam Thương Tín" },
+      { id: "bvb_vietcapital", label: "BVBank (Bản Việt)", displayName: "BVBANK", bin: "970454", keywords: "bvbank ban viet vietcapital" , domain: "bvbank.net.vn" , fullName: "Ngân hàng TMCP Bản Việt" },
+      { id: "klb", label: "KienlongBank", displayName: "KIENLONGBANK", bin: "970452", keywords: "klb kienlongbank kien long" , domain: "kienlongbank.com" , fullName: "Ngân hàng TMCP Kiên Long" },
+      { id: "bvb_baoviet", label: "BaoViet Bank", displayName: "BAOVIET BANK", bin: "970438", keywords: "baoviet bank bao viet" , domain: "baovietbank.vn" , fullName: "Ngân hàng TMCP Bảo Việt" },
+      { id: "sgb", label: "SaigonBank", displayName: "SAIGONBANK", bin: "970400", keywords: "sgb saigonbank" , domain: "saigonbank.com.vn" , fullName: "Ngân hàng TMCP Sài Gòn Công Thương" },
+      { id: "ncb", label: "NCB", displayName: "NCB", bin: "970419", keywords: "ncb quoc dan" , domain: "ncb-bank.vn" , fullName: "Ngân hàng TMCP Quốc Dân" },
+      { id: "pgb", label: "PGBank", displayName: "PGBANK", bin: "970430", keywords: "pgb pgbank petrolimex" , domain: "pgbank.com.vn" , fullName: "Ngân hàng TMCP Thịnh vượng và Phát triển" },
+      { id: "gpbank", label: "GPBank", displayName: "GPBANK", bin: "970408", keywords: "gpbank dau khi" , domain: "gpbank.com.vn" , fullName: "Ngân hàng TNHH MTV Dầu khí Toàn cầu" },
+      { id: "mbv", label: "MBV (OceanBank)", displayName: "MBV", bin: "970414", keywords: "mbv oceanbank dai duong" , domain: "oceanbank.vn" , fullName: "Ngân hàng TNHH MTV Việt Nam Hiện Đại" },
+      { id: "cbbank", label: "VCBNeo / CBBank", displayName: "VCBNEO", bin: "970444", keywords: "vcbneo cbbank xay dung" , domain: "cbbank.vn" , fullName: "Ngân hàng TNHH MTV Ngoại thương Công nghệ số" },
+      { id: "dab", label: "DongA Bank", displayName: "DONGA BANK", bin: "970406", keywords: "dab donga bank dong a" , domain: "dongabank.com.vn" , fullName: "Ngân hàng TMCP Đông Á" },
+      { id: "vab", label: "VietABank", displayName: "VIETABANK", bin: "970427", keywords: "vab vietabank viet a" , domain: "vietabank.com.vn" , fullName: "Ngân hàng TMCP Việt Á" },
+      { id: "coopbank", label: "Co-opBank", displayName: "CO-OPBANK", bin: "970446", keywords: "coopbank hop tac xa" , domain: "co-opbank.vn" , fullName: "Ngân hàng Hợp tác xã Việt Nam" },
+      { id: "vbsp", label: "VBSP", displayName: "VBSP", bin: "999888", keywords: "vbsp chinh sach xa hoi" , domain: "vbsp.org.vn" , fullName: "Ngân hàng Chính sách Xã hội Việt Nam" },
 
       // Ngân hàng Liên doanh & Nước ngoài
-      { id: "shinhan", group: "Ngân hàng Liên doanh & Nước ngoài", label: "Shinhan Bank", displayName: "SHINHAN BANK", bin: "970424", keywords: "shinhan han quoc" , domain: "shinhan.com.vn" , fullName: "Ngân hàng TNHH MTV Shinhan Việt Nam" },
-      { id: "woori", group: "Ngân hàng Liên doanh & Nước ngoài", label: "Woori Bank", displayName: "WOORI BANK", bin: "970457", keywords: "woori han quoc" , domain: "woori.com.vn" , fullName: "Ngân hàng TNHH MTV Woori Việt Nam" },
-      { id: "hsbc", group: "Ngân hàng Liên doanh & Nước ngoài", label: "HSBC Việt Nam", displayName: "HSBC", bin: "458761", keywords: "hsbc" , domain: "hsbc.com.vn" , fullName: "Ngân hàng TNHH MTV HSBC (Việt Nam)" },
-      { id: "scb", group: "Ngân hàng Liên doanh & Nước ngoài", label: "Standard Chartered", displayName: "STANDARD CHARTERED", bin: "970410", keywords: "standard chartered" , domain: "sc.com" , fullName: "Ngân hàng TNHH MTV Standard Chartered (Việt Nam)" },
-      { id: "uob", group: "Ngân hàng Liên doanh & Nước ngoài", label: "UOB Việt Nam", displayName: "UOB", bin: "970458", keywords: "uob singapore" , domain: "uob.com.vn" , fullName: "Ngân hàng TNHH MTV UOB Việt Nam" },
-      { id: "cimb", group: "Ngân hàng Liên doanh & Nước ngoài", label: "CIMB Việt Nam", displayName: "CIMB", bin: "422589", keywords: "cimb" , domain: "cimbbank.com.vn" , fullName: "Ngân hàng TNHH MTV CIMB Việt Nam" },
-      { id: "publicbank", group: "Ngân hàng Liên doanh & Nước ngoài", label: "Public Bank", displayName: "PUBLIC BANK", bin: "970439", keywords: "public bank pbvn" , domain: "publicbank.com.vn" , fullName: "Ngân hàng TNHH MTV Public Việt Nam" },
-      { id: "hongleong", group: "Ngân hàng Liên doanh & Nước ngoài", label: "Hong Leong Bank", displayName: "HONG LEONG", bin: "970442", keywords: "hong leong" , domain: "hlbank.com.vn" , fullName: "Ngân hàng TNHH MTV Hong Leong Việt Nam" },
-      { id: "indovina", group: "Ngân hàng Liên doanh & Nước ngoài", label: "IndovinaBank (IVB)", displayName: "INDOVINABANK", bin: "970434", keywords: "indovina ivb" , domain: "indovinabank.com.vn" , fullName: "Ngân hàng TNHH Indovina" },
-      { id: "vrb", group: "Ngân hàng Liên doanh & Nước ngoài", label: "VRB", displayName: "VRB", bin: "970421", keywords: "vrb viet nga" , domain: "vrbank.com.vn" , fullName: "Ngân hàng Liên doanh Việt - Nga" },
-      { id: "kbank", group: "Ngân hàng Liên doanh & Nước ngoài", label: "KBank", displayName: "KBANK", bin: "668888", keywords: "kbank kasikorn thai lan" , domain: "kasikornbank.com" , fullName: "Ngân hàng Đại chúng TNHH Kasikornbank" },
-      { id: "ibk_hn", group: "Ngân hàng Liên doanh & Nước ngoài", label: "IBK Hà Nội", displayName: "IBK HANOI", bin: "970455", keywords: "ibk ha noi" , domain: "ibk.co.kr" , fullName: "Ngân hàng Công nghiệp Hàn Quốc - CN Hà Nội" },
-      { id: "ibk_hcm", group: "Ngân hàng Liên doanh & Nước ngoài", label: "IBK TP.HCM", displayName: "IBK HCMC", bin: "970456", keywords: "ibk hcm" , domain: "ibk.co.kr" , fullName: "Ngân hàng Công nghiệp Hàn Quốc - CN TP.HCM" },
-      { id: "kb_hn", group: "Ngân hàng Liên doanh & Nước ngoài", label: "Kookmin Hà Nội", displayName: "KOOKMIN HANOI", bin: "970462", keywords: "kookmin ha noi" , domain: "kbstar.com" , fullName: "Ngân hàng Kookmin - CN Hà Nội" },
-      { id: "kb_hcm", group: "Ngân hàng Liên doanh & Nước ngoài", label: "Kookmin TP.HCM", displayName: "KOOKMIN HCMC", bin: "970463", keywords: "kookmin hcm" , domain: "kbstar.com" , fullName: "Ngân hàng Kookmin - CN TP.HCM" },
-      { id: "hana_hn", group: "Ngân hàng Liên doanh & Nước ngoài", label: "Hana Bank Hà Nội", displayName: "HANA BANK HANOI", bin: "970467", keywords: "hana ha noi" , domain: "kebhana.com" , fullName: "Ngân hàng KEB Hana - CN Hà Nội" },
-      { id: "hana_hcm", group: "Ngân hàng Liên doanh & Nước ngoài", label: "Hana Bank TP.HCM", displayName: "HANA BANK HCMC", bin: "970466", keywords: "hana hcm" , domain: "kebhana.com" , fullName: "Ngân hàng KEB Hana - CN TP.HCM" },
-      { id: "nonghyup_hn", group: "Ngân hàng Liên doanh & Nước ngoài", label: "NongHyup Hà Nội", displayName: "NONGHYUP HANOI", bin: "801011", keywords: "nonghyup ha noi" , domain: "nonghyup.com" , fullName: "Ngân hàng NongHyup - CN Hà Nội" },
-      { id: "citi_hn", group: "Ngân hàng Liên doanh & Nước ngoài", label: "Citibank Hà Nội", displayName: "CITIBANK HANOI", bin: "533948", keywords: "citibank citi" , domain: "citibank.com.vn" , fullName: "Ngân hàng Citibank N.A. - CN Hà Nội" },
-      { id: "dbs_hcm", group: "Ngân hàng Liên doanh & Nước ngoài", label: "DBS TP.HCM", displayName: "DBS HCMC", bin: "796500", keywords: "dbs" , domain: "dbs.com" , fullName: "Ngân hàng DBS Bank Ltd - CN TP.HCM" },
-      { id: "cathay_hcm", group: "Ngân hàng Liên doanh & Nước ngoài", label: "Cathay United Bank", displayName: "CATHAY UNITED BANK", bin: "168999", keywords: "cathay" , domain: "cathaybk.com.tw" , fullName: "Ngân hàng Cathay United - CN TP.HCM" },
-      { id: "bidc_hn", group: "Ngân hàng Liên doanh & Nước ngoài", label: "BIDC Hà Nội", displayName: "BIDC HANOI", bin: "555666", keywords: "bidc" , domain: "bidc.com.kh" , fullName: "Ngân hàng Đầu tư và Phát triển Campuchia - CN Hà Nội" },
-      { id: "boc_hcm", group: "Ngân hàng Liên doanh & Nước ngoài", label: "Bank of China TP.HCM", displayName: "BANK OF CHINA", bin: "963688", keywords: "bank of china boc" , domain: "bankofchina.com" , fullName: "Ngân hàng Bank of China (Hong Kong) - CN TP.HCM" },
-      { id: "bnpp", group: "Ngân hàng Liên doanh & Nước ngoài", label: "BNP Paribas", displayName: "BNP PARIBAS", bin: "963666", keywords: "bnp paribas" , domain: "bnpparibas.com" , fullName: "Ngân hàng BNP Paribas - CN TP.HCM" },
-      { id: "mirae_asset", group: "Ngân hàng Liên doanh & Nước ngoài", label: "Mirae Asset", displayName: "MIRAE ASSET", bin: "977777", keywords: "mirae asset" , domain: "miraeasset.com" , fullName: "Công ty Tài chính TNHH MTV Mirae Asset (Việt Nam)" }
+      { id: "shinhan", label: "Shinhan Bank", displayName: "SHINHAN BANK", bin: "970424", keywords: "shinhan han quoc" , domain: "shinhan.com.vn" , fullName: "Ngân hàng TNHH MTV Shinhan Việt Nam" },
+      { id: "woori", label: "Woori Bank", displayName: "WOORI BANK", bin: "970457", keywords: "woori han quoc" , domain: "woori.com.vn" , fullName: "Ngân hàng TNHH MTV Woori Việt Nam" },
+      { id: "hsbc", label: "HSBC Việt Nam", displayName: "HSBC", bin: "458761", keywords: "hsbc" , domain: "hsbc.com.vn" , fullName: "Ngân hàng TNHH MTV HSBC (Việt Nam)" },
+      { id: "scb", label: "Standard Chartered", displayName: "STANDARD CHARTERED", bin: "970410", keywords: "standard chartered" , domain: "sc.com" , fullName: "Ngân hàng TNHH MTV Standard Chartered (Việt Nam)" },
+      { id: "uob", label: "UOB Việt Nam", displayName: "UOB", bin: "970458", keywords: "uob singapore" , domain: "uob.com.vn" , fullName: "Ngân hàng TNHH MTV UOB Việt Nam" },
+      { id: "cimb", label: "CIMB Việt Nam", displayName: "CIMB", bin: "422589", keywords: "cimb" , domain: "cimbbank.com.vn" , fullName: "Ngân hàng TNHH MTV CIMB Việt Nam" },
+      { id: "publicbank", label: "Public Bank", displayName: "PUBLIC BANK", bin: "970439", keywords: "public bank pbvn" , domain: "publicbank.com.vn" , fullName: "Ngân hàng TNHH MTV Public Việt Nam" },
+      { id: "hongleong", label: "Hong Leong Bank", displayName: "HONG LEONG", bin: "970442", keywords: "hong leong" , domain: "hlbank.com.vn" , fullName: "Ngân hàng TNHH MTV Hong Leong Việt Nam" },
+      { id: "indovina", label: "IndovinaBank (IVB)", displayName: "INDOVINABANK", bin: "970434", keywords: "indovina ivb" , domain: "indovinabank.com.vn" , fullName: "Ngân hàng TNHH Indovina" },
+      { id: "vrb", label: "VRB", displayName: "VRB", bin: "970421", keywords: "vrb viet nga" , domain: "vrbank.com.vn" , fullName: "Ngân hàng Liên doanh Việt - Nga" },
+      { id: "kbank", label: "KBank", displayName: "KBANK", bin: "668888", keywords: "kbank kasikorn thai lan" , domain: "kasikornbank.com" , fullName: "Ngân hàng Đại chúng TNHH Kasikornbank" },
+      { id: "ibk_hn", label: "IBK Hà Nội", displayName: "IBK HANOI", bin: "970455", keywords: "ibk ha noi" , domain: "ibk.co.kr" , fullName: "Ngân hàng Công nghiệp Hàn Quốc - CN Hà Nội" },
+      { id: "ibk_hcm", label: "IBK TP.HCM", displayName: "IBK HCMC", bin: "970456", keywords: "ibk hcm" , domain: "ibk.co.kr" , fullName: "Ngân hàng Công nghiệp Hàn Quốc - CN TP.HCM" },
+      { id: "kb_hn", label: "Kookmin Hà Nội", displayName: "KOOKMIN HANOI", bin: "970462", keywords: "kookmin ha noi" , domain: "kbstar.com" , fullName: "Ngân hàng Kookmin - CN Hà Nội" },
+      { id: "kb_hcm", label: "Kookmin TP.HCM", displayName: "KOOKMIN HCMC", bin: "970463", keywords: "kookmin hcm" , domain: "kbstar.com" , fullName: "Ngân hàng Kookmin - CN TP.HCM" },
+      { id: "hana_hn", label: "Hana Bank Hà Nội", displayName: "HANA BANK HANOI", bin: "970467", keywords: "hana ha noi" , domain: "kebhana.com" , fullName: "Ngân hàng KEB Hana - CN Hà Nội" },
+      { id: "hana_hcm", label: "Hana Bank TP.HCM", displayName: "HANA BANK HCMC", bin: "970466", keywords: "hana hcm" , domain: "kebhana.com" , fullName: "Ngân hàng KEB Hana - CN TP.HCM" },
+      { id: "nonghyup_hn", label: "NongHyup Hà Nội", displayName: "NONGHYUP HANOI", bin: "801011", keywords: "nonghyup ha noi" , domain: "nonghyup.com" , fullName: "Ngân hàng NongHyup - CN Hà Nội" },
+      { id: "citi_hn", label: "Citibank Hà Nội", displayName: "CITIBANK HANOI", bin: "533948", keywords: "citibank citi" , domain: "citibank.com.vn" , fullName: "Ngân hàng Citibank N.A. - CN Hà Nội" },
+      { id: "dbs_hcm", label: "DBS TP.HCM", displayName: "DBS HCMC", bin: "796500", keywords: "dbs" , domain: "dbs.com" , fullName: "Ngân hàng DBS Bank Ltd - CN TP.HCM" },
+      { id: "cathay_hcm", label: "Cathay United Bank", displayName: "CATHAY UNITED BANK", bin: "168999", keywords: "cathay" , domain: "cathaybk.com.tw" , fullName: "Ngân hàng Cathay United - CN TP.HCM" },
+      { id: "bidc_hn", label: "BIDC Hà Nội", displayName: "BIDC HANOI", bin: "555666", keywords: "bidc" , domain: "bidc.com.kh" , fullName: "Ngân hàng Đầu tư và Phát triển Campuchia - CN Hà Nội" },
+      { id: "boc_hcm", label: "Bank of China TP.HCM", displayName: "BANK OF CHINA", bin: "963688", keywords: "bank of china boc" , domain: "bankofchina.com" , fullName: "Ngân hàng Bank of China (Hong Kong) - CN TP.HCM" },
+      { id: "bnpp", label: "BNP Paribas", displayName: "BNP PARIBAS", bin: "963666", keywords: "bnp paribas" , domain: "bnpparibas.com" , fullName: "Ngân hàng BNP Paribas - CN TP.HCM" },
+      { id: "mirae_asset", label: "Mirae Asset", displayName: "MIRAE ASSET", bin: "977777", keywords: "mirae asset" , domain: "miraeasset.com" , fullName: "Công ty Tài chính TNHH MTV Mirae Asset (Việt Nam)" }
     ];
 
     function normalizeVietnamese(str) {
@@ -810,7 +717,7 @@
       accountName: "",
       accountNumber: "",
       logoRadius: 40,
-      logoRounded: true,
+      logoRounded: false,
       logoMargin: 36,
       logoPosition: "top-right",
       bgColor: "#FFFFFF",
@@ -843,11 +750,8 @@
       bankDropdownList: document.getElementById("bankDropdownList"),
       accountName: document.getElementById("accountName"),
       accountNumber: document.getElementById("accountNumber"),
-      btnClearLogo: document.getElementById("btnClearLogo"),
       logoControlsPanel: document.getElementById("logoControlsPanel"),
       btnToggleLogoRound: document.getElementById("btnToggleLogoRound"),
-      bgColor: document.getElementById("bgColor"),
-      textColor: document.getElementById("textColor"),
       qrOffsetY: document.getElementById("qrOffsetY"),
       qrOffsetLabel: document.getElementById("qrOffsetLabel"),
       logoGalleryPanel: document.getElementById("logoGalleryPanel"),
@@ -1131,6 +1035,7 @@
         btn.addEventListener("click", () => {
           state.selectedLogoKey = variant.key;
           state.logoImage = variant.img;
+          applyAutoBgFromLogo(variant.img);
           syncUIControls();
           renderCanvas();
           renderLogoGallery();
@@ -1197,6 +1102,7 @@
       if (loadedVariants.length > 0) {
         state.selectedLogoKey = loadedVariants[0].key;
         state.logoImage = loadedVariants[0].img;
+        applyAutoBgFromLogo(loadedVariants[0].img);
         syncUIControls();
         renderCanvas();
         renderLogoGallery();
@@ -1342,7 +1248,125 @@
       context.closePath();
     }
 
-    function renderCanvas() {
+    function updateAutoTextColor(hexBg) {
+      const clean = (hexBg || "#FFFFFF").replace("#", "");
+      if (clean.length !== 6) {
+        state.textColor = "#111111";
+        return;
+      }
+      const r = parseInt(clean.slice(0, 2), 16);
+      const g = parseInt(clean.slice(2, 4), 16);
+      const b = parseInt(clean.slice(4, 6), 16);
+      const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      state.textColor = luminance < 0.52 ? "#FFFFFF" : "#111111";
+    }
+
+    function deriveBgFromLogo(img) {
+      if (!img) return "#FFFFFF";
+      try {
+        const size = 48;
+        const c = document.createElement("canvas");
+        c.width = size;
+        c.height = size;
+        const cctx = c.getContext("2d");
+        cctx.drawImage(img, 0, 0, size, size);
+        const data = cctx.getImageData(0, 0, size, size).data;
+
+        const buckets = new Map();
+        const fallbackBuckets = new Map();
+
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i];
+          const g = data[i + 1];
+          const b = data[i + 2];
+          const a = data[i + 3];
+          if (a < 128) continue;
+
+          const maxC = Math.max(r, g, b);
+          const minC = Math.min(r, g, b);
+          const sat = maxC - minC;
+          const key = `${r >> 4}_${g >> 4}_${b >> 4}`;
+
+          const fb = fallbackBuckets.get(key) || { w: 0, r: 0, g: 0, b: 0 };
+          fb.w += 1;
+          fb.r += r;
+          fb.g += g;
+          fb.b += b;
+          fallbackBuckets.set(key, fb);
+
+          if (maxC > 240 && minC > 240) continue;
+          if (maxC < 25) continue;
+
+          const weight = 1 + sat * 0.12;
+          const entry = buckets.get(key) || { w: 0, r: 0, g: 0, b: 0 };
+          entry.w += weight;
+          entry.r += r * weight;
+          entry.g += g * weight;
+          entry.b += b * weight;
+          buckets.set(key, entry);
+        }
+
+        const pool = buckets.size > 0 ? buckets : fallbackBuckets;
+        if (pool.size === 0) return "#FFFFFF";
+
+        let best = null;
+        for (const item of pool.values()) {
+          if (!best || item.w > best.w) best = item;
+        }
+
+        const domR = best.r / best.w;
+        const domG = best.g / best.w;
+        const domB = best.b / best.w;
+
+        // Pha 14% màu chủ đạo với 86% trắng tạo nền pastel dịu mắt, dễ quét QR
+        const mix = 0.07;
+        const outR = Math.round(255 * (1 - mix) + domR * mix);
+        const outG = Math.round(255 * (1 - mix) + domG * mix);
+        const outB = Math.round(255 * (1 - mix) + domB * mix);
+
+        const toHex = (n) => Math.max(0, Math.min(255, n)).toString(16).padStart(2, "0").toUpperCase();
+        return `#${toHex(outR)}${toHex(outG)}${toHex(outB)}`;
+      } catch (e) {
+        return "#FFFFFF";
+      }
+    }
+
+    function applyAutoBgFromLogo(img) {
+      const hex = deriveBgFromLogo(img);
+      state.bgColor = hex;
+      updateAutoTextColor(hex);
+    }
+
+    let cachedQrPayload = "";
+    let cachedQrModules = null;
+    let renderRafId = 0;
+
+    function getCachedQRMatrix(payload) {
+      if (payload === cachedQrPayload && cachedQrModules) {
+        return cachedQrModules;
+      }
+      cachedQrModules = PureQR.createMatrix(payload);
+      cachedQrPayload = payload;
+      return cachedQrModules;
+    }
+
+    function renderCanvas(force = false) {
+      if (!force && !state.previewOpen) return;
+      if (renderRafId) {
+        cancelAnimationFrame(renderRafId);
+        renderRafId = 0;
+      }
+      if (force) {
+        renderCanvasNow();
+        return;
+      }
+      renderRafId = requestAnimationFrame(() => {
+        renderRafId = 0;
+        renderCanvasNow();
+      });
+    }
+
+    function renderCanvasNow() {
       const SCREEN_W = canvas.width;
       const SCREEN_H = canvas.height;
       const hasLogo = Boolean(state.logoImage);
@@ -1372,29 +1396,18 @@
       const qrY = textIsTop && lines.length > 0 ? groupY + actualTextBlockH + textTopGap : groupY;
       const startY = textIsTop ? groupY : qrY + qrSize + textTopGap;
 
-      // 2. Khung nền trắng bo góc hiệu ứng nổi 3D có chiều sâu phía sau mã QR
+      // 2. Khung nền trắng bo góc phẳng phía sau mã QR
       const cardX = qrX - cardPad;
       const cardY = qrY - cardPad;
       const cardW = qrSize + cardPad * 2;
       const cardH = qrSize + cardPad * 2;
-      const bevelDepth = Math.max(6, Math.round(qrSize * 0.016));
-
-      ctx.save();
-      ctx.shadowColor = "rgba(15, 23, 42, 0.22)";
-      ctx.shadowBlur = Math.max(20, Math.round(SCREEN_W * 0.065));
-      ctx.shadowOffsetX = 0;
-      ctx.shadowOffsetY = Math.max(10, Math.round(SCREEN_W * 0.028));
-      ctx.fillStyle = "#CFC7BA";
-      traceRoundedRect(ctx, cardX, cardY + bevelDepth, cardW, cardH, cardRadius);
-      ctx.fill();
-      ctx.restore();
 
       ctx.save();
       ctx.fillStyle = "#FFFFFF";
       traceRoundedRect(ctx, cardX, cardY, cardW, cardH, cardRadius);
       ctx.fill();
-      ctx.lineWidth = Math.max(2, Math.round(qrSize * 0.004));
-      ctx.strokeStyle = "rgba(15, 23, 42, 0.10)";
+      ctx.lineWidth = Math.max(1, Math.round(qrSize * 0.003));
+      ctx.strokeStyle = "rgba(15, 23, 42, 0.08)";
       ctx.stroke();
       ctx.restore();
 
@@ -1422,7 +1435,7 @@
         const payload = buildVietQR(state.bankBin, state.accountNumber);
 
         try {
-          const modules = PureQR.createMatrix(payload);
+          const modules = getCachedQRMatrix(payload);
           const moduleCount = modules.length;
           const borderModules = 3;
           const totalModules = moduleCount + borderModules * 2;
@@ -1454,32 +1467,17 @@
         }
       }
 
-      // 4. Vẽ thông tin to, rõ, có hiệu ứng chiều sâu ở trên hoặc dưới mã QR
+      // 4. Vẽ thông tin to, rõ, phẳng ở trên hoặc dưới mã QR
       ctx.save();
+      ctx.fillStyle = state.textColor;
       ctx.font = `800 ${fSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
       ctx.textBaseline = "top";
       ctx.textAlign = "left";
       const textX = Math.max(qrX, sideMargin);
       const maxTextW = SCREEN_W - textX - sideMargin;
-      const depthShift = Math.max(2, Math.round(fSize * 0.065));
 
       lines.forEach((line, idx) => {
-        const yPos = startY + idx * lineGap;
-        // Lớp đổ bóng chiều sâu 3D
-        ctx.save();
-        ctx.fillStyle = "rgba(15, 23, 42, 0.20)";
-        ctx.fillText(line, textX, yPos + depthShift, maxTextW);
-        ctx.restore();
-
-        // Lớp chữ chính kèm bóng mềm nổi khối
-        ctx.save();
-        ctx.shadowColor = "rgba(15, 23, 42, 0.24)";
-        ctx.shadowBlur = Math.max(6, Math.round(fSize * 0.22));
-        ctx.shadowOffsetX = 0;
-        ctx.shadowOffsetY = Math.max(3, Math.round(fSize * 0.09));
-        ctx.fillStyle = state.textColor;
-        ctx.fillText(line, textX, yPos, maxTextW);
-        ctx.restore();
+        ctx.fillText(line, textX, startY + idx * lineGap, maxTextW);
       });
       ctx.restore();
 
@@ -1523,7 +1521,7 @@
 
         ctx.save();
         ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = "high";
+        ctx.imageSmoothingQuality = "medium";
         traceRoundedRect(ctx, logoX, logoY, drawW, drawH, scaledRadius);
         ctx.clip();
         ctx.drawImage(logoImg, logoX, logoY, drawW, drawH);
@@ -1539,43 +1537,28 @@
       el.btnClearSearch.classList.toggle("hidden", state.bankName.length === 0);
       el.accountName.value = state.accountName;
       el.accountNumber.value = state.accountNumber;
-      el.bgColor.value = state.bgColor;
-      el.textColor.value = state.textColor;
 
       const hasLogo = Boolean(state.logoImage);
       el.logoControlsPanel.classList.toggle("hidden", !hasLogo);
-      el.btnClearLogo.classList.toggle("hidden", !hasLogo);
 
       const isRounded = Boolean(state.logoRounded);
       el.btnToggleLogoRound.textContent = isRounded ? "Bo 4 góc: Bật" : "Bo 4 góc: Tắt";
       el.btnToggleLogoRound.className = isRounded
-        ? "px-3 py-1.5 rounded-xl border-2 border-[#9A5B2C] text-xs sm:text-sm font-extrabold bg-[#F4E8DA] text-[#7D471F] btn-3d-active"
-        : "px-3 py-1.5 rounded-xl border border-[#D8CEB8] text-xs sm:text-sm font-bold text-[#2B241B] bg-[#FCF9F2] hover:bg-[#F2EAD9] btn-3d";
+        ? "px-3 py-1.5 rounded-xl border-2 border-[#9A5B2C] text-xs sm:text-sm font-extrabold bg-[#F4E8DA] text-[#7D471F] transition"
+        : "px-3 py-1.5 rounded-xl border border-[#D8CEB8] text-xs sm:text-sm font-bold text-[#2B241B] bg-[#FCF9F2] hover:bg-[#F2EAD9] transition";
 
-      el.btnToggleLogoRound.addEventListener("click", () => {
-      state.logoRounded = !state.logoRounded;
-      syncUIControls();
-      renderCanvas();
-    });
-
-    document.querySelectorAll(".logo-pos-btn").forEach((btn) => {
+      document.querySelectorAll(".logo-pos-btn").forEach((btn) => {
         const active = btn.dataset.pos === state.logoPosition;
         btn.className = active
-          ? "logo-pos-btn py-2.5 px-2.5 rounded-xl border-2 border-[#9A5B2C] text-sm font-extrabold bg-[#F4E8DA] text-[#7D471F] btn-3d-active"
-          : "logo-pos-btn py-2.5 px-2.5 rounded-xl border border-[#D8CEB8] text-sm font-bold text-[#2B241B] bg-[#FCF9F2] hover:bg-[#F2EAD9] btn-3d";
-      });
-
-      document.querySelectorAll(".bg-preset").forEach((btn) => {
-        const active = btn.dataset.bg.toLowerCase() === state.bgColor.toLowerCase();
-        btn.style.borderColor = active ? "#9A5B2C" : "#D8CEB8";
-        btn.style.borderWidth = active ? "2px" : "1px";
+          ? "logo-pos-btn py-2.5 px-2.5 rounded-xl border-2 border-[#9A5B2C] text-sm font-extrabold bg-[#F4E8DA] text-[#7D471F] transition"
+          : "logo-pos-btn py-2.5 px-2.5 rounded-xl border border-[#D8CEB8] text-sm font-bold text-[#2B241B] bg-[#FCF9F2] hover:bg-[#F2EAD9] transition";
       });
 
       document.querySelectorAll(".text-pos-btn").forEach((btn) => {
         const active = btn.dataset.textPos === state.textPosition;
         btn.className = active
-          ? "text-pos-btn py-2 px-3.5 rounded-xl border-2 border-[#9A5B2C] text-sm font-extrabold bg-[#F4E8DA] text-[#7D471F] btn-3d-active"
-          : "text-pos-btn py-2 px-3.5 rounded-xl border border-[#D8CEB8] text-sm font-bold text-[#2B241B] bg-[#FCF9F2] hover:bg-[#F2EAD9] btn-3d";
+          ? "text-pos-btn py-2 px-3.5 rounded-xl border-2 border-[#9A5B2C] text-sm font-extrabold bg-[#F4E8DA] text-[#7D471F] transition"
+          : "text-pos-btn py-2 px-3.5 rounded-xl border border-[#D8CEB8] text-sm font-bold text-[#2B241B] bg-[#FCF9F2] hover:bg-[#F2EAD9] transition";
       });
 
       const offsetVal = Number(state.qrOffsetY) || 0;
@@ -1594,13 +1577,10 @@
       renderCanvas();
     });
 
-    el.btnClearLogo.addEventListener("click", () => {
-      state.logoImage = null;
-      state.selectedLogoKey = "";
-      renderLogoGallery();
+    el.btnToggleLogoRound.addEventListener("click", () => {
+      state.logoRounded = !state.logoRounded;
       syncUIControls();
       renderCanvas();
-      showToast("Đã xóa logo");
     });
 
     document.querySelectorAll(".logo-pos-btn").forEach((btn) => {
@@ -1609,25 +1589,6 @@
         syncUIControls();
         renderCanvas();
       });
-    });
-
-    document.querySelectorAll(".bg-preset").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.bgColor = btn.dataset.bg;
-        syncUIControls();
-        renderCanvas();
-      });
-    });
-
-    el.bgColor.addEventListener("input", (e) => {
-      state.bgColor = e.target.value;
-      syncUIControls();
-      renderCanvas();
-    });
-
-    el.textColor.addEventListener("input", (e) => {
-      state.textColor = e.target.value;
-      renderCanvas();
     });
 
     document.querySelectorAll(".text-pos-btn").forEach((btn) => {
@@ -1640,18 +1601,6 @@
 
     el.qrOffsetY.addEventListener("input", (e) => {
       state.qrOffsetY = Number(e.target.value) || 0;
-      syncUIControls();
-      renderCanvas();
-    });
-
-    document.getElementById("btnQrUp").addEventListener("click", () => {
-      state.qrOffsetY = Math.max(-35, (Number(state.qrOffsetY) || 0) - 2);
-      syncUIControls();
-      renderCanvas();
-    });
-
-    document.getElementById("btnQrDown").addEventListener("click", () => {
-      state.qrOffsetY = Math.min(35, (Number(state.qrOffsetY) || 0) + 2);
       syncUIControls();
       renderCanvas();
     });
@@ -1669,7 +1618,7 @@
       }
       try {
         scanScreenDimensionsInternal();
-        renderCanvas();
+        renderCanvas(true);
         const dataUrl = canvas.toDataURL("image/png");
         const link = document.createElement("a");
         const safeBank = (state.bankName || "vietqr").toLowerCase().replace(/[^a-z0-9]+/g, "_") || "vietqr";
@@ -1689,7 +1638,7 @@
       el.previewCollapsePanel.classList.toggle("hidden", !state.previewOpen);
       el.previewArrowIcon.classList.toggle("rotate-180", state.previewOpen);
       if (state.previewOpen) {
-        renderCanvas();
+        renderCanvas(true);
       }
     });
 
